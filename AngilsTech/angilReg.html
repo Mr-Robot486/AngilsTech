@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register-Angils tech</title>
+    <link rel="stylesheet" href="angils.css">
+</head>
+<body>
+    <!-- HERO -->
+    <div class="page-hero">
+        <div class="hero-badge">New Account Registration</div>
+        <h1 class="hero-title">AngilsTech Club<br>Registration</h1>
+        <p class="hero-sub">
+            Welcome to AngilsTech community. Create your account to enjoy amazing services we offer.
+            Join <strong>500+</strong> students who are gaining alot of experience from us.
+        </p>
+        <div class="hero-stats">
+            <div class="stat">
+                <div class="stat-n">500+</div>
+                <div class="stat-l">Training students</div>
+            </div>
+            <div class="stat">
+                <div class="stat-n">99.9%</div>
+                <div class="stat-l">Uptime</div>
+            </div>
+            <div class="stat">
+                <div class="stat-n">Free</div>
+                <div class="stat-📈l">To Join</div>
+            </div>
+            <div class="stat">
+                <div class="stat-n">24/7</div>
+                <div class="stat-l">Support</div>
+            </div>
+        </div>
+    </div>
+    <!--MAIN-->
+    <main>
+        <div class="form-container">
+  
+            <!-- PROGRESS -->
+            <div class="progress-header">
+                <div class="progress-label">
+                    <span class="progress-title">Account Setup</span>
+                    <span class="progress-pct" id="pctLabel">0% Complete</span>
+                </div>
+                <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+                <div class="steps-row">
+                    <div class="step-pill active" id="step1pill">Personal Info</div>
+                    <div class="step-pill" id="step2pill">Contact, Institution & skill(s)</div>
+                    <div class="step-pill" id="step3pill">Security</div>
+                </div>
+            </div>
+
+                <!-- FORM -->
+            <div class="form-body" id="formBody">
+
+                <!-- SECTION 1: PERSONAL -->
+                <div class="form-section active" id="sec1">
+                    <div class="section-head">
+                        <div class="section-tag">Step 1 of 3</div>
+                        <h2>Personal Information</h2>
+                        <p>Tell us who you are. All fields marked <span style="color:var(--red)">*</span> are required.</p>
+                    </div>
+                    <div class="field-grid">
+                        <div class="fg">
+                            <label>First Name <span class="req">*</span></label>
+                            <div class="iw" id="fw_firstname">
+                                <span class="ii">👤</span>
+                                <input type="text" id="firstname" placeholder="e.g. Sheddy" oninput="liveValidate('firstname')"/>
+                                <span class="valid-icon">✓</span>
+                            </div>
+                            <div class="ferr" id="err_firstname">⚠ First name is required.</div>
+                        </div>
+                        <div class="fg">
+                            <label>Last Name <span class="req">*</span></label>
+                            <div class="iw" id="fw_lastname">
+                                <span class="ii">👤</span>
+                                <input type="text" id="lastname" placeholder="e.g. Mboya" oninput="liveValidate('lastname')"/>
+                                <span class="valid-icon">✓</span>
+                            </div>
+                            <div class="ferr" id="err_lastname">⚠ Last name is required.</div>
+                        </div>
+                        <div class="fg">
+                            <label>Phone Number <span class="req">*</span> <span class="hint">Include country code</span></label>
+                            <div class="iw" id="fw_phone">
+                                <span class="ii">📞</span>
+                                <input type="text" id="phone" placeholder="e.g. +254712345678" oninput="liveValidate('phone')"/>
+                                <span class="valid-icon">✓</span>
+                            </div>
+                            <div class="ferr" id="err_phone">⚠ Enter a valid phone number.</div>
+                        </div>
+                        <div class="fg">
+                            <label>Age <span class="req">*</span></label>
+                            <div class="iw" id="fw_age">
+                                <span class="ii">🪪</span>
+                                <input type="text" id="age" placeholder="e.g. 19" oninput="liveValidate('age')"/>
+                                <span class="valid-icon">✓</span>
+                            </div>
+                            <div class="ferr" id="err_age">⚠ Age is required</div>
+                        </div>
+                    </div>
+                </div>
+
+                      <!-- SECTION 2: Contact-->
+                <div class="form-section" id="sec2">
+                    <div class="section-head">
+                        <div class="section-tag">Step 2 of 3</div>
+                        <h2>Institution, Contact & skill(s)</h2>
+                        <p>We'll use this information to send you the right information.</p>
+                    </div>
+                    <div class="field-grid">
+                        <div class="fg" style="grid-column:1/-1">
+                            <label>Email Address <span class="req">*</span></label>
+                            <div class="iw" id="fw_email">
+                                <span class="ii">✉️</span>
+                                <input type="email" id="email" placeholder="e.g. sheddy@example.com" oninput="liveValidate('email')"/>
+                                <span class="valid-icon">✓</span>
+                            </div>
+                            <div class="ferr" id="err_email">⚠ Enter a valid email address.</div>
+                        </div>
+                        <div class="fg">
+                            <label>Country <span class="req">*</span></label>
+                            <div class="iw" id="fw_country">
+                                <span class="ii">🌍</span>
+                                <select id="country" onchange="liveValidate('country')">
+                                    <option value="">Select your country</option>
+                                    <option>Kenya</option><option>Uganda</option><option>Tanzania</option>
+                                    <option>Rwanda</option><option>Ethiopia</option><option>Nigeria</option>
+                                    <option>Ghana</option><option>South Africa</option><option>United Kingdom</option>
+                                    <option>United States</option><option>Canada</option><option>Australia</option>
+                                    <option>India</option><option>Germany</option><option>France</option>
+                                    <option>Other</option>
+                                </select>
+                                <span class="select-arrow">▾</span>
+                                <span class="valid-icon">✓</span>
+                            </div>
+                            <div class="ferr" id="err_country">⚠ Please select your country.</div>
+                        </div>
+                        <div class="fg">
+                            <label>Institution<span class="req">*</span> <span class="hint"> Write "SELF-TAUGHT" if self-taught.</span></label>
+                            <div class="iw" id="fw_inst">
+                                <span class="ii">🏙️</span>
+                                <input type="text" id="inst" placeholder="e.g. Rongo Univarsity" oninput="liveValidate('city')"/>
+                                <span class="valid-icon">✓</span>
+                            </div>
+                            <div class="ferr" id="err_inst">⚠ institution is required.</div>
+                        </div>
+                        <div class="fg" style="grid-column:1/-1">
+                            <label>Course<span class="req">*</span><span class="hint">Write Technology if self-taught</span></label>
+                            <div class="iw" id="fw_crs">
+                                <span class="ii">👨‍🏫</span>
+                                <input type="text" id="crs" placeholder="e.g. Computer Science" oninput="liveValidate('meter')"/>
+                                <span class="valid-icon">✓</span>
+                            </div>
+                            <div class="ferr" id="err_crs">⚠ Course is required.</div>
+                        </div>
+                        <div class="fg">
+                            <label>Skill <span class="req">*</span></label>
+                            <div class="iw" id="fw_skill">
+                                <span class="ii">💻</span>
+                                <select id="skill" onchange="liveValidate('skill')">
+                                    <option value="">Select your Track</option>
+                                    <option>Full-Stack Dev</option><option>Frontend Dev</option><option>Backend Dev</option>
+                                    <option>DevOps & Cloud</option><option>Data Science & Analytics</option><option>AI & ML</option>
+                                    <option>SoftWare Dev</option><option>QA</option><option>Cyber Security</option>
+                                    <option>Other</option>
+                                </select>
+                                <span class="select-arrow">▾</span>
+                                <span class="valid-icon">✓</span>
+                            </div>
+                            <div class="ferr" id="err_skill">⚠ Please select your track.</div>
+                        </div>
+                        <div class="fg">
+                            <label> Level<span class="req">*</span></label>
+                            <div class="iw" id="fw_level">
+                                <span class="ii">📈</span>
+                                <select id="level" onchange="liveValidate('country')">
+                                    <option value="">Select your Level</option>
+                                    <option>Beginner</option><option>Junior</option><option>Intermediate</option>
+                                    <option>Expert</option>
+                                </select>
+                                <span class="select-arrow">▾</span>
+                                <span class="valid-icon">✓</span>
+                            </div>
+                            <div class="ferr" id="err_level">⚠ Please select your level</div>
+                        </div>
+                    </div>
+                </div>
+                <!-- SECTION 3: SECURITY -->
+                <div class="form-section" id="sec3">
+                    <div class="section-head">
+                        <div class="section-tag">Step 3 of 3</div>
+                        <h2>Create Your Password</h2>
+                        <p>Choose a strong password to keep your account safe.</p>
+                    </div>
+                    <div class="field-grid single">
+                    <div class="fg">
+                        <label>Password <span class="req">*</span></label>
+                        <div class="iw" id="fw_password">
+                            <span class="ii">🔒</span>
+                            <input type="password" id="password" placeholder="Create a strong password" oninput="checkStrength()"/>
+                            <span class="pw-toggle" onclick="togglePw('password','eyePw')">👁</span>
+                        </div>
+                        <div class="pw-strength">
+                            <div class="strength-bar">
+                                <div class="strength-seg" id="seg1"></div>
+                                <div class="strength-seg" id="seg2"></div>
+                                <div class="strength-seg" id="seg3"></div>
+                                <div class="strength-seg" id="seg4"></div>
+                            </div>
+                            <div class="strength-label" id="strengthLabel">Enter a password</div>
+                        </div>
+                        <div class="ferr" id="err_password">⚠ Password must be at least 8 characters.</div>
+                    </div>
+                    <div class="fg">
+                        <label>Confirm Password <span class="req">*</span></label>
+                            <div class="iw" id="fw_confirm">
+                                <span class="ii">🔐</span>
+                                <input type="password" id="confirm" placeholder="Re-enter your password" oninput="liveValidate('confirm')"/>
+                                <span class="pw-toggle" onclick="togglePw('confirm','eyeCf')">👁</span>
+                            </div>
+                            <div class="ferr" id="err_confirm">⚠ Passwords do not match.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- ACTIONS -->
+            <div class="form-actions" id="formActions">
+                <a href="#" class="btn-back" id="btnBack" onclick="handleBack(event)">← Back</a>
+                <div class="action-group">
+                    <button class="btn-reset" id="btnReset" onclick="handleReset()">↺ Reset</button>
+                    <button class="btn-next" id="btnNext" onclick="handleNext()">Next →</button>
+                </div>
+            </div>
+        </div>
+
+    </main> 
+
+    <!--PAYMENT INTERGRATION-->
+    <div class="pay-overlay" id="payOverlay">
+        <div class="pay-modal" id="payModal">
+       
+         <!-- SCREEN 1 — CHOOSE METHOD -->
+         <div class="pay-screen show" id="screenChoose">
+          <div class="pay-header">
+           <div class="pay-header-icon"><img src="logo2.png" alt="AG"></div>
+           <div>
+            <div class="pay-header-tag">Secure Enrollment</div>
+            <div class="pay-header-title">Choose Payment Method</div>
+            <div class="pay-header-sub">All transactions are encrypted</div>
+           </div>
+           <button class="pay-close" onclick="closePayment()">✕</button>
+          </div>
+          <div class="pay-order-bar">
+           <div>
+            <div class="order-label">Paying for</div>
+            <div class="order-item-name" id="orderItemName">—</div>
+           </div>
+           <div style="text-align:right;">
+            <div class="order-label">Total</div>
+            <div class="order-amount" id="orderAmountChoose">Ksh 0</div>
+           </div>
+          </div>
+          <div class="pay-body">
+           <div class="pay-methods-label">Select a payment method to continue</div>
+           <div class="pay-methods">
+            <button class="method-btn mpesa" onclick="showPayScreen('screenMpesa')">
+             <div class="method-logo mpesa"><img src="M-Pesa Icon.png" /></div>
+             <div class="method-info">
+              <div class="method-name">M-Pesa</div>
+              <div class="method-desc">Safaricom STK push — pay with your M-Pesa PIN</div>
+             </div>
+             <div class="method-tag instant">Instant</div>
+             <span class="method-arrow">›</span>
+            </button>
+            <button class="method-btn paypal" onclick="showPayScreen('screenPaypal')">
+             <div class="method-logo paypal"><img src="PayPal Symbol SVG.svg" /></div>
+             <div class="method-info">
+              <div class="method-name">PayPal / Card</div>
+              <div class="method-desc">Credit card, Debit card or PayPal account</div>
+             </div>
+             <div class="method-tag global">Global</div>
+             <span class="method-arrow">›</span>
+            </button>
+            <button class="method-btn bank" onclick="showPayScreen('screenBank')">
+             <div class="method-logo bank">🏦</div>
+             <div class="method-info">
+              <div class="method-name">Bank Transfer</div>
+              <div class="method-desc">Direct bank deposit — receive account details</div>
+             </div>
+             <div class="method-tag secure">Secure</div>
+             <span class="method-arrow">›</span>
+            </button>
+           </div>
+           <button class="pay-cancel-btn" onclick="closePayment()">✕ Cancel</button>
+          </div>
+         </div>
+       
+         <!-- SCREEN 2 — M-PESA -->
+         <div class="pay-screen" id="screenMpesa">
+          <div class="method-header-bar mpesa-hdr">
+           <div class="mhdr-icon"><img src="M-Pesa Icon.png" /></div>
+           <div>
+            <div class="mhdr-title">M-Pesa Payment</div>
+            <div class="mhdr-sub">Powered by Safaricom · Instant</div>
+           </div>
+           <button class="pay-close" onclick="closePayment()" style="color:rgba(255,255,255,0.5);">✕</button>
+          </div>
+          <div class="pay-body">
+           <button class="back-btn" onclick="showPayScreen('screenChoose')">← Back to methods</button>
+           <div class="info-box green">
+            <strong>How it works:</strong> Enter your M-Pesa number below → you'll receive a push notification → enter your M-Pesa PIN → payment confirmed instantly.
+           </div>
+           <div class="pay-form-group">
+            <label>M-Pesa Phone Number <span class="req">*</span></label>
+            <div class="pay-iw">
+             <span class="pii">📱</span>
+             <input class="pay-input" type="tel" id="mpesaPhone" placeholder="07xx xxx xxx or +2547xx xxx xxx" maxlength="15" oninput="updatePhoneDisplay()"/>
+            </div>
+            <div class="field-hint">Must be a registered Safaricom M-Pesa number</div>
+            <div class="field-err" id="mpesaPhoneErr">Enter a valid Safaricom number (07xx or +254xx)</div>
+           </div>
+           <div class="info-box teal">
+            After clicking Pay, check <strong id="mpesaPhoneDisplay">your phone</strong> for the STK prompt. Enter your PIN to complete. You'll receive an SMS from M-Pesa.
+           </div>
+           <div class="pay-total-row">
+            <span class="ptr-label">Amount to Pay</span>
+            <span class="ptr-amt" id="mpesaTotal">Ksh 0</span>
+           </div>
+           <button class="pay-submit-btn mpesa-btn" onclick="processMpesa()">📱 Send STK Push</button>
+           <div class="security-note">🔒 Secured by Safaricom M-Pesa</div>
+          </div>
+         </div>
+       
+         <!-- SCREEN 3 — PAYPAL/CARD -->
+         <div class="pay-screen" id="screenPaypal">
+          <div class="method-header-bar paypal-hdr">
+           <div class="mhdr-icon">💳</div>
+           <div>
+            <div class="mhdr-title">PayPal / Card Payment</div>
+            <div class="mhdr-sub">256-bit SSL · PCI DSS Compliant</div>
+           </div>
+           <button class="pay-close" onclick="closePayment()" style="color:rgba(255,255,255,0.5);">✕</button>
+          </div>
+          <div class="pay-body">
+           <button class="back-btn" onclick="showPayScreen('screenChoose')">← Back to methods</button>
+           <div class="card-icons">
+            <div class="card-icon">VISA</div><div class="card-icon">Mastercard</div>
+            <div class="card-icon">AMEX</div><div class="card-icon">PayPal</div><div class="card-icon">Stripe</div>
+           </div>
+           <div class="pay-form-group">
+            <label>Cardholder Name <span class="req">*</span></label>
+            <div class="pay-iw"><span class="pii">👤</span>
+             <input class="pay-input" type="text" id="cardName" placeholder="Name as printed on card"/>
+            </div>
+            <div class="field-err" id="cardNameErr">Enter the cardholder's full name</div>
+           </div>
+           <div class="pay-form-group">
+            <label>Card Number <span class="req">*</span></label>
+            <div class="pay-iw"><span class="pii">💳</span>
+             <input class="pay-input" type="text" id="cardNumber" placeholder="0000  0000  0000  0000" maxlength="19" oninput="formatCard(this)"/>
+            </div>
+            <div class="field-err" id="cardNumberErr">Enter a valid 16-digit card number</div>
+           </div>
+           <div class="card-row">
+            <div class="pay-form-group">
+             <label>Expiry <span class="req">*</span></label>
+             <div class="pay-iw"><span class="pii">📅</span>
+              <input class="pay-input" type="text" id="cardExpiry" placeholder="MM / YY" maxlength="7" oninput="formatExpiry(this)"/>
+             </div>
+             <div class="field-err" id="cardExpiryErr">Enter expiry as MM/YY</div>
+            </div>
+            <div class="pay-form-group">
+             <label>CVV <span class="req">*</span></label>
+             <div class="pay-iw"><span class="pii">🔐</span>
+              <input class="pay-input" type="password" id="cardCvv" placeholder="•••" maxlength="4"/>
+             </div>
+             <div class="field-err" id="cardCvvErr">Enter your 3–4 digit CVV</div>
+            </div>
+           </div>
+           <div class="pay-total-row">
+            <span class="ptr-label">Total Charge</span>
+            <span class="ptr-amt" id="paypalTotal">Ksh 0</span>
+           </div>
+           <button class="pay-submit-btn paypal-btn" onclick="processPaypal()">💳 Pay Now</button>
+           <div class="security-note">🔒 SSL Encrypted · No card data stored</div>
+          </div>
+         </div>
+       
+         <!-- SCREEN 4 — BANK TRANSFER -->
+         <div class="pay-screen" id="screenBank">
+          <div class="method-header-bar bank-hdr">
+           <div class="mhdr-icon">🏦</div>
+           <div>
+            <div class="mhdr-title">Bank Transfer</div>
+            <div class="mhdr-sub">Direct deposit · 1–3 business days</div>
+           </div>
+           <button class="pay-close" onclick="closePayment()" style="color:rgba(255,255,255,0.5);">✕</button>
+          </div>
+          <div class="pay-body">
+           <button class="back-btn" onclick="showPayScreen('screenChoose')">← Back to methods</button>
+           <div class="bank-details-box">
+            <div class="bank-detail-row">
+             <span class="bd-label">Bank</span><span class="bd-val">KCB Bank Kenya</span>
+            </div>
+            <div class="bank-detail-row">
+             <span class="bd-label">Account Name</span><span class="bd-val"> Angilstech solution</span>
+            </div>
+            <div class="bank-detail-row">
+             <span class="bd-label">Account No.</span>
+             <div style="display:flex;align-items:center;gap:0.5rem;">
+              <span class="bd-val"> 1351574426</span>
+              <button class="bd-copy" onclick="copyPayText('0123456789','Account number')">⎘ Copy</button>
+             </div>
+            </div>
+            <div class="bank-detail-row">
+             <span class="bd-label">Sort Code</span>
+             <div style="display:flex;align-items:center;gap:0.5rem;">
+              <span class="bd-val">68-10-20</span>
+              <button class="bd-copy" onclick="copyPayText('681020','Sort code')">⎘ Copy</button>
+             </div>
+            </div>
+            <div class="bank-detail-row">
+             <span class="bd-label">Amount</span>
+             <span class="bd-val" id="bankAmountDisplay" style="color:var(--teal);">Ksh 0</span>
+            </div>
+            <div class="bank-detail-row">
+             <span class="bd-label">Reference</span>
+             <div style="display:flex;align-items:center;gap:0.5rem;">
+              <span class="bd-val" id="bankRef" style="color:var(--yellow);">PSS-000000</span>
+              <button class="bd-copy" id="bankRefCopyBtn">⎘ Copy</button>
+             </div>
+            </div>
+           </div>
+           <div class="info-box teal">
+            ⚠ <strong>Important:</strong> Use <strong id="bankRefInline">PSS-000000</strong> as your payment reference/description. Orders without a reference take longer to verify.
+           </div>
+           <div class="pay-form-group">
+            <label>Your Full Name <span class="req">*</span></label>
+            <div class="pay-iw"><span class="pii">👤</span>
+             <input class="pay-input" type="text" id="bankSenderName" placeholder="Name on your bank account"/>
+            </div>
+            <div class="field-err" id="bankNameErr">Enter your full name</div>
+           </div>
+           <div class="pay-form-group">
+            <label>Your Bank <span class="req">*</span></label>
+            <div class="pay-iw"><span class="pii">🏦</span>
+             <input class="pay-input" type="text" id="bankSenderBank" placeholder="e.g. KCB, Equity, NCBA, Co-op…"/>
+            </div>
+            <div class="field-err" id="bankBankErr">Enter your bank name</div>
+           </div>
+           <div class="pay-total-row">
+            <span class="ptr-label">Transfer Amount</span>
+            <span class="ptr-amt" id="bankTotal">Ksh 0</span>
+           </div>
+           <button class="pay-submit-btn bank-btn" onclick="processBank()">🏦 Confirm Transfer Details</button>
+           <div class="security-note">🔒 Bank-grade encryption · Verified account</div>
+          </div>
+         </div>
+       
+         <!-- SCREEN 5 — PROCESSING -->
+         <div class="pay-screen" id="screenProcessing">
+          <div class="processing-inner">
+           <div class="processing-ring"></div>
+           <div class="processing-title" id="processingTitle">Processing Payment</div>
+           <div class="processing-sub" id="processingSubtitle">Connecting to payment gateway…</div>
+           <div class="processing-steps">
+            <div class="proc-step"><div class="proc-dot" id="pd1"></div><span id="ps1">Initializing…</span></div>
+            <div class="proc-step"><div class="proc-dot" id="pd2"></div><span id="ps2">Authorizing…</span></div>
+            <div class="proc-step"><div class="proc-dot" id="pd3"></div><span id="ps3">Confirming…</span></div>
+           </div>
+          </div>
+         </div>
+       
+         <!-- SCREEN 6 — SUCCESS -->
+         <div class="pay-screen" id="screenSuccess">
+          <div class="success-inner">
+           <div class="success-hex">✓</div>
+           <div class="success-title">Payment Successful!</div>
+           <div class="success-sub" id="successMsg">Payment confirmed. Your timetable is now being prepared.</div>
+           <div class="success-ref" id="successRef">REF: TXN-000000</div>
+           <div class="success-sub" style="font-size:0.7rem;">A confirmation has been sent to your email/SMS.</div>
+           <button class="success-done-btn" onclick="closePayment()">Done — exploring programs</button>
+          </div>
+         </div>
+       
+         <!-- SCREEN 7 — FAILED -->
+         <div class="pay-screen" id="screenFailed">
+          <div class="failed-inner">
+           <div class="failed-icon">⚠️</div>
+           <div class="failed-title">Payment Failed</div>
+           <div class="failed-sub" id="failedMsg">The transaction could not be completed. Please try again or choose a different method.</div>
+           <button class="retry-btn" onclick="showPayScreen('screenChoose')">↺ Try Again</button>
+           <button class="pay-cancel-btn" style="max-width:260px;margin-top:0;" onclick="closePayment()">Close</button>
+          </div>
+         </div>
+       
+        </div>
+       </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="angil.js"></script>
+</body>
+</html>
