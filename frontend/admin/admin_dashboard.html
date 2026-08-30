@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AngilsTech – Admin Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy:    #0d1b2e; --blue:   #1a3a8f; --accent: #2563eb;
+      --teal:    #0ea5e9; --gold:   #f59e0b; --green:  #10b981;
+      --red:     #ef4444; --purple: #8b5cf6; --orange: #f97316;
+      --sidebar: 270px;   --bg:     #f0f4ff;
+      --card:    #ffffff; --border: #e2e8f0;
+      --text:    #0d1b2e; --muted:  #64748b;
+    }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; display: flex; }
+
+    /* ── SIDEBAR ── */
+    .sidebar { width: var(--sidebar); flex-shrink: 0; background: var(--navy); min-height: 100vh; position: fixed; top: 0; left: 0; display: flex; flex-direction: column; z-index: 200; transition: transform .3s; }
+    .sb-logo { padding: 28px 24px; border-bottom: 1px solid rgba(255,255,255,.07); display: flex; align-items: center; gap: 12px; }
+    .sb-logo-icon { width: 40px; height: 40px; background: var(--accent); border-radius: 9px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .sb-logo-icon svg { width: 20px; height: 20px; color: white; }
+    .sb-logo-name { font-family: 'Space Grotesk', sans-serif; font-size: 1.1rem; font-weight: 800; color: white; }
+    .sb-logo-sub { font-size: .6rem; color: rgba(255,255,255,.35); letter-spacing: .06em; }
+
+    .sb-admin { padding: 18px 20px; border-bottom: 1px solid rgba(255,255,255,.07); display: flex; align-items: center; gap: 12px; }
+    .sb-avatar { width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(135deg, var(--gold), var(--orange)); display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-weight: 800; font-size: .9rem; color: white; flex-shrink: 0; }
+    .sb-admin-name { font-size: .85rem; font-weight: 600; color: white; }
+    .sb-role-badge { display: inline-block; font-size: .6rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; background: rgba(245,158,11,.2); color: var(--gold); padding: 2px 8px; border-radius: 999px; margin-top: 3px; border: 1px solid rgba(245,158,11,.3); }
+
+    .sb-nav { flex: 1; padding: 14px 12px; display: flex; flex-direction: column; gap: 2px; overflow-y: auto; }
+    .sb-section { font-size: .6rem; font-weight: 700; letter-spacing: .12em; color: rgba(255,255,255,.28); text-transform: uppercase; padding: 12px 10px 5px; }
+    .sb-item { display: flex; align-items: center; gap: 11px; padding: 10px 12px; border-radius: 8px; cursor: pointer; color: rgba(255,255,255,.5); font-size: .84rem; font-weight: 500; transition: background .15s, color .15s; border: none; background: none; width: 100%; text-align: left; text-decoration: none; }
+    .sb-item svg { width: 16px; height: 16px; flex-shrink: 0; }
+    .sb-item:hover { background: rgba(255,255,255,.07); color: white; }
+    .sb-item.active { background: var(--accent); color: white; font-weight: 600; }
+    .sb-badge { margin-left: auto; background: var(--red); color: white; font-size: .6rem; font-weight: 800; padding: 2px 7px; border-radius: 999px; }
+    .sb-badge.gold { background: var(--gold); color: var(--navy); }
+
+    .sb-bottom { padding: 14px 12px; border-top: 1px solid rgba(255,255,255,.07); }
+    .sb-logout { display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 12px; border-radius: 8px; border: none; background: none; cursor: pointer; color: rgba(255,255,255,.35); font-size: .84rem; font-weight: 500; transition: background .15s, color .15s; }
+    .sb-logout:hover { background: rgba(239,68,68,.15); color: #fca5a5; }
+    .sb-logout svg { width: 16px; height: 16px; }
+
+    /* ── MAIN ── */
+    .main { margin-left: var(--sidebar); flex: 1; display: flex; flex-direction: column; min-height: 100vh; }
+    .topbar { background: var(--card); border-bottom: 1px solid var(--border); padding: 0 32px; height: 64px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; }
+    .topbar-left { display: flex; align-items: center; gap: 12px; }
+    .hamburger { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; }
+    .hamburger span { width: 22px; height: 2px; background: var(--text); border-radius: 2px; display: block; }
+    .page-title { font-family: 'Space Grotesk', sans-serif; font-size: 1.05rem; font-weight: 700; }
+    .topbar-right { display: flex; align-items: center; gap: 14px; }
+    .tb-time { font-size: .78rem; color: var(--muted); font-weight: 500; }
+    .tb-notif { width: 36px; height: 36px; border-radius: 8px; border: 1px solid var(--border); background: none; cursor: pointer; display: flex; align-items: center; justify-content: center; position: relative; color: var(--muted); }
+    .tb-notif:hover { border-color: var(--accent); color: var(--accent); }
+    .tb-notif svg { width: 16px; height: 16px; }
+    .notif-dot { position: absolute; top: 7px; right: 7px; width: 7px; height: 7px; border-radius: 50%; background: var(--red); border: 1.5px solid white; }
+    .tb-avatar { width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, var(--gold), var(--orange)); display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-weight: 800; font-size: .82rem; color: white; cursor: pointer; }
+
+    /* ── CONTENT ── */
+    .content { padding: 28px 32px; flex: 1; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    /* ── STAT CARDS ── */
+    .stat-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; margin-bottom: 26px; }
+    .stat-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px 22px; transition: box-shadow .2s; }
+    .stat-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,.07); }
+    .stat-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; }
+    .stat-icon { width: 38px; height: 38px; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 1rem; }
+    .stat-icon.blue { background: #dbeafe; } .stat-icon.green { background: #d1fae5; } .stat-icon.gold { background: #fef3c7; } .stat-icon.red { background: #fee2e2; } .stat-icon.purple { background: #ede9fe; }
+    .stat-chip { font-size: .68rem; font-weight: 700; padding: 3px 8px; border-radius: 999px; }
+    .stat-chip.up { background: #d1fae5; color: #065f46; }
+    .stat-chip.warn { background: #fef3c7; color: #92400e; }
+    .stat-val { font-family: 'Space Grotesk', sans-serif; font-size: 1.8rem; font-weight: 800; line-height: 1; margin-bottom: 4px; }
+    .stat-lbl { font-size: .78rem; color: var(--muted); }
+
+    /* ── SECTION ── */
+    .sec-hdr { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .sec-hdr h3 { font-family: 'Space Grotesk', sans-serif; font-size: 1rem; font-weight: 700; }
+    .sec-hdr-right { display: flex; align-items: center; gap: 10px; }
+    .btn-sm { padding: 7px 16px; border-radius: 7px; font-family: 'Space Grotesk', sans-serif; font-size: .78rem; font-weight: 700; cursor: pointer; border: none; transition: background .15s; }
+    .btn-primary { background: var(--accent); color: white; }
+    .btn-primary:hover { background: var(--blue); }
+    .btn-ghost-sm { background: none; border: 1.5px solid var(--border); color: var(--muted); }
+    .btn-ghost-sm:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* ── SEARCH / FILTER BAR ── */
+    .filter-bar { display: flex; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+    .search-wrap { position: relative; flex: 1; min-width: 200px; }
+    .search-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--muted); }
+    .search-icon svg { width: 15px; height: 15px; }
+    .search-input { width: 100%; padding: 9px 12px 9px 36px; border: 1.5px solid var(--border); border-radius: 8px; font-family: 'Inter', sans-serif; font-size: .84rem; color: var(--text); background: var(--card); outline: none; transition: border-color .2s; }
+    .search-input:focus { border-color: var(--accent); }
+    .filter-select { padding: 9px 14px; border: 1.5px solid var(--border); border-radius: 8px; font-family: 'Inter', sans-serif; font-size: .82rem; color: var(--text); background: var(--card); outline: none; cursor: pointer; }
+
+    /* ── STUDENT TABLE ── */
+    .table-wrap { background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+    table { width: 100%; border-collapse: collapse; }
+    thead { background: #f8fafc; }
+    th { padding: 12px 16px; text-align: left; font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+    td { padding: 14px 16px; font-size: .84rem; color: var(--text); border-top: 1px solid var(--border); vertical-align: middle; }
+    tr:hover td { background: #f8fafc; }
+    .student-cell { display: flex; align-items: center; gap: 10px; }
+    .student-avatar { width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--teal)); display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: .75rem; color: white; flex-shrink: 0; }
+    .student-name { font-weight: 600; font-size: .86rem; }
+    .student-email { font-size: .72rem; color: var(--muted); }
+    .badge { display: inline-block; font-size: .68rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+    .badge-blue   { background: #dbeafe; color: #1e40af; }
+    .badge-green  { background: #d1fae5; color: #065f46; }
+    .badge-gold   { background: #fef3c7; color: #92400e; }
+    .badge-purple { background: #ede9fe; color: #5b21b6; }
+    .badge-red    { background: #fee2e2; color: #991b1b; }
+    .badge-gray   { background: #f1f5f9; color: var(--muted); }
+    .progress-mini { width: 80px; }
+    .pm-track { height: 5px; background: var(--bg); border-radius: 999px; overflow: hidden; }
+    .pm-fill  { height: 100%; border-radius: 999px; background: var(--accent); }
+    .pm-pct   { font-size: .7rem; font-weight: 600; color: var(--muted); margin-top: 3px; }
+    .action-row { display: flex; gap: 6px; }
+    .action-btn { width: 30px; height: 30px; border-radius: 7px; border: 1.5px solid var(--border); background: none; cursor: pointer; display: flex; align-items: center; justify-content: center; color: var(--muted); transition: border-color .15s, color .15s, background .15s; }
+    .action-btn svg { width: 14px; height: 14px; }
+    .action-btn.view:hover  { border-color: var(--accent); color: var(--accent); }
+    .action-btn.edit:hover  { border-color: var(--green);  color: var(--green); }
+    .action-btn.del:hover   { border-color: var(--red);    color: var(--red); background: #fee2e2; }
+
+    .table-empty { text-align: center; padding: 56px 24px; color: var(--muted); }
+    .table-empty svg { width: 48px; height: 48px; color: #cbd5e1; margin-bottom: 14px; }
+    .table-empty p { font-size: .88rem; }
+
+    .pagination { display: flex; align-items: center; justify-content: between; padding: 14px 20px; border-top: 1px solid var(--border); gap: 8px; }
+    .pagination-info { font-size: .78rem; color: var(--muted); flex: 1; }
+    .pg-btn { width: 32px; height: 32px; border-radius: 7px; border: 1.5px solid var(--border); background: none; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: .8rem; font-weight: 600; color: var(--muted); transition: .15s; }
+    .pg-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+    .pg-btn.active { background: var(--accent); border-color: var(--accent); color: white; }
+    .pg-btn:disabled { opacity: .4; cursor: not-allowed; }
+
+    /* ── OVERVIEW TWO-COL ── */
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 24px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; }
+    .card-title { font-family: 'Space Grotesk', sans-serif; font-size: .92rem; font-weight: 700; margin-bottom: 18px; }
+    .activity-item { display: flex; align-items: flex-start; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--border); }
+    .activity-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .act-dot { width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: .85rem; flex-shrink: 0; }
+    .act-dot.reg { background: #dbeafe; } .act-dot.del { background: #fee2e2; } .act-dot.log { background: #d1fae5; } .act-dot.school { background: #fef3c7; }
+    .act-body { flex: 1; }
+    .act-title { font-size: .83rem; font-weight: 600; }
+    .act-sub { font-size: .72rem; color: var(--muted); margin-top: 1px; }
+    .act-time { font-size: .68rem; color: var(--muted); white-space: nowrap; }
+
+    /* Track distribution */
+    .track-row { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+    .track-row:last-child { border-bottom: none; }
+    .track-label { font-size: .82rem; font-weight: 600; flex: 1; }
+    .track-bar-wrap { flex: 2; }
+    .track-bar { height: 6px; background: var(--bg); border-radius: 999px; overflow: hidden; }
+    .track-bar-fill { height: 100%; border-radius: 999px; }
+    .track-count { font-size: .78rem; font-weight: 700; color: var(--muted); min-width: 36px; text-align: right; }
+
+    /* ── MODALS ── */
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(13,27,46,.55); z-index: 500; display: none; align-items: center; justify-content: center; padding: 24px; }
+    .modal-backdrop.open { display: flex; }
+    .modal { background: var(--card); border-radius: 16px; width: 100%; max-width: 520px; max-height: 90vh; overflow-y: auto; box-shadow: 0 32px 80px rgba(0,0,0,.25); }
+    .modal-header { padding: 22px 24px 0; display: flex; justify-content: space-between; align-items: flex-start; }
+    .modal-title { font-family: 'Space Grotesk', sans-serif; font-size: 1.1rem; font-weight: 700; }
+    .modal-close { background: none; border: none; cursor: pointer; color: var(--muted); padding: 4px; border-radius: 6px; display: flex; }
+    .modal-close:hover { background: var(--bg); color: var(--text); }
+    .modal-close svg { width: 18px; height: 18px; }
+    .modal-body { padding: 20px 24px 24px; }
+
+    /* View student modal */
+    .student-detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .detail-item { background: var(--bg); border-radius: 8px; padding: 12px 14px; }
+    .detail-key { font-size: .68rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+    .detail-val { font-size: .86rem; font-weight: 600; color: var(--text); }
+    .detail-item.full { grid-column: 1 / -1; }
+
+    /* Delete confirm */
+    .delete-warn { background: #fef2f2; border: 1px solid #fca5a5; border-radius: 10px; padding: 16px; margin-bottom: 20px; display: flex; gap: 12px; align-items: flex-start; }
+    .delete-warn-icon { font-size: 1.2rem; flex-shrink: 0; }
+    .delete-warn p { font-size: .84rem; color: #991b1b; line-height: 1.6; }
+    .btn-delete-confirm { background: var(--red); color: white; border: none; padding: 11px 24px; border-radius: 8px; font-family: 'Space Grotesk', sans-serif; font-size: .88rem; font-weight: 700; cursor: pointer; width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; transition: background .2s; }
+    .btn-delete-confirm:hover { background: #dc2626; }
+    .btn-cancel { background: none; border: 1.5px solid var(--border); color: var(--muted); padding: 10px 24px; border-radius: 8px; font-family: 'Space Grotesk', sans-serif; font-size: .88rem; font-weight: 700; cursor: pointer; width: 100%; margin-top: 10px; transition: .15s; }
+    .btn-cancel:hover { border-color: var(--text); color: var(--text); }
+
+    /* ── TOAST ── */
+    .toast-wrap { position: fixed; bottom: 24px; right: 24px; display: flex; flex-direction: column; gap: 10px; z-index: 9999; }
+    .toast { background: var(--navy); color: white; padding: 12px 18px; border-radius: 10px; font-size: .83rem; font-weight: 500; display: flex; align-items: center; gap: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.2); opacity: 0; transform: translateY(12px); transition: .3s; }
+    .toast.show { opacity: 1; transform: none; }
+    .toast.success { border-left: 3px solid var(--green); }
+    .toast.error   { border-left: 3px solid var(--red); }
+    .toast.info    { border-left: 3px solid var(--teal); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1200px) { .stat-grid { grid-template-columns: repeat(3,1fr); } }
+    @media (max-width: 1024px) { .two-col { grid-template-columns: 1fr; } }
+    @media (max-width: 900px)  { .stat-grid { grid-template-columns: repeat(2,1fr); } }
+    @media (max-width: 768px)  { .sidebar { transform: translateX(-100%); } .sidebar.open { transform: none; } .main { margin-left: 0; } .hamburger { display: flex; } .content { padding: 20px 16px; } }
+    @media (max-width: 600px)  { .stat-grid { grid-template-columns: 1fr 1fr; } .filter-bar { flex-direction: column; } }
+  </style>
+</head>
+<body>
+
+<!-- ── SIDEBAR ── -->
+<aside class="sidebar" id="sidebar">
+  <div class="sb-logo">
+    <div class="sb-logo-icon"><img src="logo2.png"></div>
+    <div><div class="sb-logo-name">angilsTech</div><div class="sb-logo-sub">ADMIN PORTAL</div></div>
+  </div>
+  <div class="sb-admin">
+    <div class="sb-avatar" id="sbAvatar">SA</div>
+    <div><div class="sb-admin-name" id="sbName">Loading…</div><div class="sb-role-badge" id="sbRole">Admin</div></div>
+  </div>
+  <nav class="sb-nav">
+    <div class="sb-section">Main</div>
+    <button class="sb-item active" onclick="showPanel('overview',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>Overview
+    </button>
+    <button class="sb-item" onclick="showPanel('students',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Students
+      <span class="sb-badge" id="studentCountBadge">—</span>
+    </button>
+    <button class="sb-item" onclick="showPanel('schools',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Schools
+      <span class="sb-badge gold" id="schoolCountBadge">—</span>
+    </button>
+    <button class="sb-item" onclick="showPanel('messages',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Messages
+      <span class="sb-badge" id="msgCountBadge">—</span>
+    </button>
+    <div class="sb-section">Admin</div>
+    <button class="sb-item" onclick="showPanel('admins',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Admin Accounts
+    </button>
+    <button class="sb-item" onclick="showPanel('settings',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Settings
+    </button>
+  </nav>
+  <div class="sb-bottom">
+    <button class="sb-logout" onclick="logout()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>Sign Out
+    </button>
+  </div>
+</aside>
+
+<!-- ── MAIN ── -->
+<div class="main">
+  <div class="topbar">
+    <div class="topbar-left">
+      <button class="hamburger" onclick="document.getElementById('sidebar').classList.toggle('open')"><span></span><span></span><span></span></button>
+      <div class="page-title" id="pageTitle">Overview</div>
+    </div>
+    <div class="topbar-right">
+      <span class="tb-time" id="tbTime"></span>
+      <button class="tb-notif"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><div class="notif-dot"></div></button>
+      <div class="tb-avatar" id="tbAvatar">SA</div>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- ── OVERVIEW ── -->
+    <div class="panel active" id="panel-overview">
+      <div class="stat-grid">
+        <div class="stat-card"><div class="stat-top"><div class="stat-icon blue">👥</div><div class="stat-chip up" id="chipStudents">loading</div></div><div class="stat-val" id="statStudents">—</div><div class="stat-lbl">Total Students</div></div>
+        <div class="stat-card"><div class="stat-top"><div class="stat-icon green">✅</div><div class="stat-chip up">Active</div></div><div class="stat-val" id="statActive">—</div><div class="stat-lbl">Active This Month</div></div>
+        <div class="stat-card"><div class="stat-top"><div class="stat-icon gold">🏫</div><div class="stat-chip warn" id="chipSchools">pending</div></div><div class="stat-val" id="statSchools">—</div><div class="stat-lbl">School Registrations</div></div>
+        <div class="stat-card"><div class="stat-top"><div class="stat-icon purple">💬</div><div class="stat-chip warn" id="chipMsgs">unread</div></div><div class="stat-val" id="statMsgs">—</div><div class="stat-lbl">Unread Messages</div></div>
+        <div class="stat-card"><div class="stat-top"><div class="stat-icon red">💰</div><div class="stat-chip up">KES</div></div><div class="stat-val" id="statRevenue">—</div><div class="stat-lbl">Total Revenue</div></div>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <div class="card-title">Recent Activity</div>
+          <div id="activityFeed">
+            <div class="activity-item"><div class="act-dot reg">🎓</div><div class="act-body"><div class="act-title">New student registered</div><div class="act-sub">Loading…</div></div><span class="act-time">—</span></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Students by Track</div>
+          <div id="trackDist">
+            <div class="track-row"><div class="track-label">DevOps</div><div class="track-bar-wrap"><div class="track-bar"><div class="track-bar-fill" style="width:70%;background:var(--accent)"></div></div></div><div class="track-count" id="t-devops">—</div></div>
+            <div class="track-row"><div class="track-label">Cloud</div><div class="track-bar-wrap"><div class="track-bar"><div class="track-bar-fill" style="width:50%;background:var(--teal)"></div></div></div><div class="track-count" id="t-cloud">—</div></div>
+            <div class="track-row"><div class="track-label">Cybersecurity</div><div class="track-bar-wrap"><div class="track-bar"><div class="track-bar-fill" style="width:35%;background:var(--red)"></div></div></div><div class="track-count" id="t-cyber">—</div></div>
+            <div class="track-row"><div class="track-label">AI & Data</div><div class="track-bar-wrap"><div class="track-bar"><div class="track-bar-fill" style="width:25%;background:var(--purple)"></div></div></div><div class="track-count" id="t-ai">—</div></div>
+            <div class="track-row"><div class="track-label">Web Dev</div><div class="track-bar-wrap"><div class="track-bar"><div class="track-bar-fill" style="width:20%;background:var(--green)"></div></div></div><div class="track-count" id="t-web">—</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── STUDENTS ── -->
+    <div class="panel" id="panel-students">
+      <div class="sec-hdr">
+        <h3>All Students</h3>
+        <div class="sec-hdr-right">
+          <button class="btn-sm btn-ghost-sm" onclick="loadStudents()">↻ Refresh</button>
+        </div>
+      </div>
+      <div class="filter-bar">
+        <div class="search-wrap">
+          <div class="search-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
+          <input class="search-input" type="text" id="studentSearch" placeholder="Search by name or email…" oninput="filterStudents()"/>
+        </div>
+        <select class="filter-select" id="trackFilter" onchange="filterStudents()">
+          <option value="">All Tracks</option>
+          <option>DevOps</option><option>Cloud</option><option>Cybersecurity</option>
+          <option>AI & Data Science</option><option>Web Development</option>
+        </select>
+        <select class="filter-select" id="levelFilter" onchange="filterStudents()">
+          <option value="">All Levels</option>
+          <option>Beginner</option><option>Junior</option><option>Mid-level</option><option>Senior</option>
+        </select>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr>
+            <th>Student</th><th>Track</th><th>Level</th><th>Institution</th>
+            <th>Progress</th><th>Joined</th><th>Actions</th>
+          </tr></thead>
+          <tbody id="studentTableBody">
+            <tr><td colspan="7" class="table-empty"><p>Loading students…</p></td></tr>
+          </tbody>
+        </table>
+        <div class="pagination">
+          <div class="pagination-info" id="pgInfo">Showing 0 students</div>
+          <button class="pg-btn" id="pgPrev" onclick="changePage(-1)" disabled>‹</button>
+          <div id="pgNumbers" style="display:flex;gap:4px;"></div>
+          <button class="pg-btn" id="pgNext" onclick="changePage(1)" disabled>›</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SCHOOLS ── -->
+    <div class="panel" id="panel-schools">
+      <div class="sec-hdr"><h3>School Registrations</h3><button class="btn-sm btn-ghost-sm" onclick="loadSchools()">↻ Refresh</button></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>School</th><th>Type</th><th>County</th><th>Contact</th><th>Tracks</th><th>Teams</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="schoolTableBody"><tr><td colspan="8" class="table-empty"><p>Loading…</p></td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ── MESSAGES ── -->
+    <div class="panel" id="panel-messages">
+      <div class="sec-hdr"><h3>Contact Messages</h3><button class="btn-sm btn-ghost-sm" onclick="loadMessages()">↻ Refresh</button></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>From</th><th>Email</th><th>Subject</th><th>Message Preview</th><th>Received</th><th>Status</th></tr></thead>
+          <tbody id="msgTableBody"><tr><td colspan="6" class="table-empty"><p>Loading…</p></td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ── ADMINS ── -->
+    <div class="panel" id="panel-admins">
+      <div class="sec-hdr"><h3>Admin Accounts</h3><a href="/registera" class="btn-sm btn-primary" style="text-decoration:none">+ Add Admin</a></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Admin</th><th>Department</th><th>Role</th><th>Email</th><th>Registered</th><th>Actions</th></tr></thead>
+          <tbody id="adminTableBody"><tr><td colspan="6" class="table-empty"><p>Loading…</p></td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ── SETTINGS ── -->
+    <div class="panel" id="panel-settings">
+      <div class="card" style="max-width:560px">
+        <div class="card-title" style="margin-bottom:24px">Admin Code Management</div>
+        <p style="font-size:.84rem;color:var(--muted);margin-bottom:20px;line-height:1.7">The Admin Code controls who can register as an admin. Change it here and share the new code only with authorised staff. Current code is shown only to super admins.</p>
+        <div style="margin-bottom:16px">
+          <label style="font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text);display:block;margin-bottom:6px">Current Admin Code</label>
+          <div style="display:flex;gap:10px">
+            <input type="password" id="currentCodeDisplay" value="AGT-2026-SECURE" style="flex:1;padding:10px 14px;border:1.5px solid var(--border);border-radius:8px;font-family:'Space Grotesk',sans-serif;font-weight:600;letter-spacing:.08em;font-size:.9rem;outline:none" readonly/>
+            <button onclick="toggleCodeView()" style="padding:10px 16px;border:1.5px solid var(--border);border-radius:8px;background:none;cursor:pointer;font-size:.78rem;font-weight:600;color:var(--muted)" id="codeViewBtn">Show</button>
+          </div>
+        </div>
+        <div style="margin-bottom:20px">
+          <label style="font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text);display:block;margin-bottom:6px">New Admin Code</label>
+          <input type="text" id="newAdminCode" placeholder="e.g. AGT-2026-NEW" style="width:100%;padding:10px 14px;border:1.5px solid var(--border);border-radius:8px;font-family:'Space Grotesk',sans-serif;font-weight:600;letter-spacing:.08em;font-size:.9rem;outline:none" oninput="this.value=this.value.toUpperCase()"/>
+        </div>
+        <button onclick="updateAdminCode()" style="background:var(--blue);color:white;border:none;padding:11px 24px;border-radius:8px;font-family:'Space Grotesk',sans-serif;font-size:.88rem;font-weight:700;cursor:pointer;transition:background .2s" onmouseover="this.style.background='var(--accent)'" onmouseout="this.style.background='var(--blue)'">Update Admin Code</button>
+      </div>
+    </div>
+
+  </div><!-- /content -->
+</div><!-- /main -->
+
+<!-- ── VIEW STUDENT MODAL ── -->
+<div class="modal-backdrop" id="viewModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Student Details</div>
+      <button class="modal-close" onclick="closeModal('viewModal')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+    <div class="modal-body">
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:24px;padding-bottom:20px;border-bottom:1px solid var(--border)">
+        <div id="modalAvatar" style="width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--teal));display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-weight:800;font-size:1.2rem;color:white;flex-shrink:0"></div>
+        <div><div id="modalName" style="font-family:'Space Grotesk',sans-serif;font-size:1.1rem;font-weight:700"></div><div id="modalEmail" style="font-size:.82rem;color:var(--muted)"></div></div>
+      </div>
+      <div class="student-detail-grid" id="modalGrid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ── DELETE CONFIRM MODAL ── -->
+<div class="modal-backdrop" id="deleteModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" style="color:var(--red)">Remove Student</div>
+      <button class="modal-close" onclick="closeModal('deleteModal')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+    <div class="modal-body">
+      <div class="delete-warn">
+        <div class="delete-warn-icon">⚠️</div>
+        <p>You are about to permanently remove <strong id="deleteStudentName">this student</strong> from AngilsTech. This will delete all their progress, certificates, and activity data. <strong>This cannot be undone.</strong></p>
+      </div>
+      <button class="btn-delete-confirm" id="confirmDeleteBtn" onclick="confirmDelete()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+        Yes, Remove Student
+      </button>
+      <button class="btn-cancel" onclick="closeModal('deleteModal')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOASTS -->
+<div class="toast-wrap" id="toastWrap"></div>
+
+<script>
+const API    = 'http://localhost:5000';
+const token  = localStorage.getItem('admin_token');
+if (!token){ window.location.href = '/logina'};
+
+let allStudents = [], currentPage = 1, pageSize = 10, deleteTargetId = null;
+
+// ── API helper ────────────────────────────────────────────────
+async function apiFetch(path, opts = {}) {
+  const headers = { 'Content-Type': 'application/json', Authorization: `Bearer ${token}`, ...(opts.headers || {}) };
+  const res     = await fetch(API + path, { ...opts, headers });
+  if (res.status === 401) { logout(); return {}; }
+  return res.json();
+}
+
+// ── Load admin info ───────────────────────────────────────────
+function loadAdminUI() {
+  const raw = localStorage.getItem('admin_user');
+  if (!raw) return;
+  const a = JSON.parse(raw);
+  const initials = (a.firstName[0] + a.lastName[0]).toUpperCase();
+  document.getElementById('sbAvatar').textContent  = initials;
+  document.getElementById('tbAvatar').textContent  = initials;
+  document.getElementById('sbName').textContent    = a.firstName + ' ' + a.lastName;
+  document.getElementById('sbRole').textContent    = a.role || 'Admin';
+}
+
+// ── Clock ─────────────────────────────────────────────────────
+function updateClock() {
+  document.getElementById('tbTime').textContent = new Date().toLocaleTimeString('en-KE', { hour: '2-digit', minute: '2-digit' });
+}
+setInterval(updateClock, 1000); updateClock();
+
+// ── Panel navigation ──────────────────────────────────────────
+const panelTitles = { overview:'Overview', students:'Students', schools:'School Registrations', messages:'Contact Messages', admins:'Admin Accounts', settings:'Settings' };
+function showPanel(name, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.sb-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('panel-' + name).classList.add('active');
+  document.getElementById('pageTitle').textContent = panelTitles[name];
+  if (btn) btn.classList.add('active');
+  document.getElementById('sidebar').classList.remove('open');
+  // Lazy load
+  if (name === 'students')  loadStudents();
+  if (name === 'schools')   loadSchools();
+  if (name === 'messages')  loadMessages();
+  if (name === 'admins')    loadAdmins();
+}
+
+// ── Load dashboard stats ──────────────────────────────────────
+async function loadStats() {
+  const data = await apiFetch('/stats');
+  if (!data.success) return;
+  const s = data.stats;
+  document.getElementById('statStudents').textContent = s.totalUsers     || 0;
+  document.getElementById('statActive').textContent   = s.activeToday    || 0;
+  document.getElementById('statSchools').textContent  = s.totalSchools   || 0;
+  document.getElementById('statMsgs').textContent     = s.unreadMessages || 0;
+  document.getElementById('statRevenue').textContent  = s.totalRevenue   ? 'KES ' + Number(s.totalRevenue).toLocaleString() : 'KES 0';
+  document.getElementById('studentCountBadge').textContent = s.totalUsers  || 0;
+  document.getElementById('schoolCountBadge').textContent  = s.pendingSchools || 0;
+  document.getElementById('msgCountBadge').textContent     = s.unreadMessages || 0;
+  document.getElementById('chipStudents').textContent = '+' + (s.totalUsers || 0) + ' total';
+  document.getElementById('chipSchools').textContent  = (s.pendingSchools || 0) + ' pending';
+  document.getElementById('chipMsgs').textContent     = (s.unreadMessages || 0) + ' unread';
+
+  // Track distribution
+  if (data.tracks) {
+    Object.entries(data.tracks).forEach(([k, v]) => {
+      const el = document.getElementById('t-' + k);
+      if (el) el.textContent = v;
+    });
+  }
+
+  // Activity feed
+  if (data.recentActivity && data.recentActivity.length) {
+    const icons = { lesson:'📖', quiz:'✅', cert:'🏅', job:'💼', badge:'🎖️', reg:'🎓', del:'🗑️', log:'🔐', school:'🏫' };
+    document.getElementById('activityFeed').innerHTML = data.recentActivity.map(a => `
+      <div class="activity-item">
+        <div class="act-dot ${a.type}">${icons[a.type]||'📌'}</div>
+        <div class="act-body"><div class="act-title">${a.title}</div><div class="act-sub">${a.detail||''}</div></div>
+        <span class="act-time">${a.time}</span>
+      </div>`).join('');
+  }
+}
+
+// ── STUDENTS ─────────────────────────────────────────────────
+async function loadStudents() {
+  const data = await apiFetch('/students');
+  if (!data.success) return;
+  allStudents = data.students || [];
+  currentPage = 1;
+  renderStudents();
+}
+
+function filterStudents() {
+  currentPage = 1;
+  renderStudents();
+}
+
+function renderStudents() {
+  const q       = (document.getElementById('studentSearch')?.value || '').toLowerCase();
+  const track   = document.getElementById('trackFilter')?.value   || '';
+  const level   = document.getElementById('levelFilter')?.value   || '';
+  const filtered= allStudents.filter(s => {
+    const name = (s.firstName + ' ' + s.lastName).toLowerCase();
+    return (!q     || name.includes(q) || s.email.toLowerCase().includes(q))
+        && (!track || s.skill === track)
+        && (!level || s.level === level);
+  });
+
+  const total = filtered.length;
+  const pages = Math.ceil(total / pageSize) || 1;
+  if (currentPage > pages) currentPage = pages;
+  const slice = filtered.slice((currentPage-1)*pageSize, currentPage*pageSize);
+
+  const tbody = document.getElementById('studentTableBody');
+  if (!slice.length) {
+    tbody.innerHTML = `<tr><td colspan="7" class="table-empty">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+      <p>No students found${q ? ` for "${q}"` : ''}.</p></td></tr>`;
+  } else {
+    tbody.innerHTML = slice.map(s => {
+      const initials = (s.firstName[0]+s.lastName[0]).toUpperCase();
+      const pct      = s.progress?.overallPct || 0;
+      const joined   = new Date(s.createdAt).toLocaleDateString('en-KE',{day:'numeric',month:'short',year:'numeric'});
+      const trackBadge = { 'DevOps':'badge-blue','Cloud':'badge-purple','Cybersecurity':'badge-red','AI & Data Science':'badge-gold','Web Development':'badge-green' }[s.skill] || 'badge-gray';
+      return `<tr>
+        <td><div class="student-cell"><div class="student-avatar">${initials}</div><div><div class="student-name">${s.firstName} ${s.lastName}</div><div class="student-email">${s.email}</div></div></div></td>
+        <td><span class="badge ${trackBadge}">${s.skill}</span></td>
+        <td><span class="badge badge-gray">${s.level}</span></td>
+        <td style="max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.8rem">${s.institution}</td>
+        <td><div class="progress-mini"><div class="pm-track"><div class="pm-fill" style="width:${pct}%"></div></div><div class="pm-pct">${pct}%</div></div></td>
+        <td style="font-size:.78rem;color:var(--muted)">${joined}</td>
+        <td><div class="action-row">
+          <button class="action-btn view" title="View" onclick='viewStudent(${JSON.stringify(s)})'><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+          <button class="action-btn del" title="Remove" onclick="promptDelete('${s.id}','${s.firstName} ${s.lastName}')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg></button>
+        </div></td>
+      </tr>`;
+    }).join('');
+  }
+
+  // Pagination
+  document.getElementById('pgInfo').textContent = `Showing ${slice.length} of ${total} students`;
+  document.getElementById('pgPrev').disabled = currentPage <= 1;
+  document.getElementById('pgNext').disabled = currentPage >= pages;
+  const nums = document.getElementById('pgNumbers');
+  nums.innerHTML = '';
+  for (let i=1;i<=pages;i++) {
+    const b=document.createElement('button');
+    b.className='pg-btn'+(i===currentPage?' active':'');
+    b.textContent=i; b.onclick=()=>{currentPage=i;renderStudents();};
+    nums.appendChild(b);
+  }
+}
+
+function changePage(dir) { currentPage += dir; renderStudents(); }
+
+// ── VIEW student detail ───────────────────────────────────────
+function viewStudent(s) {
+  document.getElementById('modalAvatar').textContent  = (s.firstName[0]+s.lastName[0]).toUpperCase();
+  document.getElementById('modalName').textContent    = s.firstName + ' ' + s.lastName;
+  document.getElementById('modalEmail').textContent   = s.email;
+  const p = s.progress || {};
+  document.getElementById('modalGrid').innerHTML = `
+    <div class="detail-item"><div class="detail-key">Phone</div><div class="detail-val">${s.phone}</div></div>
+    <div class="detail-item"><div class="detail-key">Age</div><div class="detail-val">${s.age}</div></div>
+    <div class="detail-item"><div class="detail-key">Country</div><div class="detail-val">${s.country}</div></div>
+    <div class="detail-item"><div class="detail-key">Level</div><div class="detail-val">${s.level}</div></div>
+    <div class="detail-item full"><div class="detail-key">Institution</div><div class="detail-val">${s.institution}</div></div>
+    <div class="detail-item full"><div class="detail-key">Course</div><div class="detail-val">${s.course}</div></div>
+    <div class="detail-item"><div class="detail-key">Track</div><div class="detail-val">${s.skill}</div></div>
+    <div class="detail-item"><div class="detail-key">Joined</div><div class="detail-val">${new Date(s.createdAt).toLocaleDateString('en-KE',{day:'numeric',month:'long',year:'numeric'})}</div></div>
+    <div class="detail-item"><div class="detail-key">Overall Progress</div><div class="detail-val">${p.overallPct||0}%</div></div>
+    <div class="detail-item"><div class="detail-key">Lessons Done</div><div class="detail-val">${p.lessonsCompleted||0}</div></div>
+    <div class="detail-item"><div class="detail-key">Certificates</div><div class="detail-val">${p.certificates||0}</div></div>
+    <div class="detail-item"><div class="detail-key">Jobs Applied</div><div class="detail-val">${p.jobsApplied||0}</div></div>
+  `;
+  document.getElementById('viewModal').classList.add('open');
+}
+
+// ── DELETE student ────────────────────────────────────────────
+function promptDelete(id, name) {
+  deleteTargetId = id;
+  document.getElementById('deleteStudentName').textContent = name;
+  document.getElementById('deleteModal').classList.add('open');
+}
+async function confirmDelete() {
+  if (!deleteTargetId) return;
+  const btn = document.getElementById('confirmDeleteBtn');
+  btn.disabled = true; btn.textContent = 'Removing…';
+  const data = await apiFetch(`/students/${deleteTargetId}`, { method: 'DELETE' });
+  btn.disabled = false; btn.textContent = 'Yes, Remove Student';
+  if (data.success) {
+    closeModal('deleteModal');
+    toast(`Student removed successfully.`, 'success');
+    allStudents = allStudents.filter(s => s.id !== deleteTargetId);
+    deleteTargetId = null;
+    renderStudents();
+    loadStats();
+  } else {
+    toast(data.message || 'Failed to remove student.', 'error');
+  }
+}
+
+// ── SCHOOLS ──────────────────────────────────────────────────
+async function loadSchools() {
+  const data = await apiFetch('/school/all');
+  if (!data.success) return;
+  const schools = data.schools || [];
+  const tbody = document.getElementById('schoolTableBody');
+  if (!schools.length) { tbody.innerHTML = '<tr><td colspan="8" class="table-empty"><p>No school registrations yet.</p></td></tr>'; return; }
+  tbody.innerHTML = schools.map(s => {
+    const statusMap = { pending:'badge-gold', approved:'badge-green', rejected:'badge-red' };
+    return `<tr>
+      <td><div class="student-name">${s.schoolName}</div><div class="student-email">${s.regNumber}</div></td>
+      <td style="font-size:.8rem">${s.schoolType}</td>
+      <td style="font-size:.8rem">${s.county}</td>
+      <td><div style="font-size:.8rem;font-weight:600">${s.contactName}</div><div style="font-size:.72rem;color:var(--muted)">${s.contactEmail}</div></td>
+      <td style="font-size:.75rem;max-width:120px">${(s.tracks||[]).join(', ')}</td>
+      <td style="font-size:.82rem;text-align:center">${s.numTeams}×${s.teamSize}</td>
+      <td><span class="badge ${statusMap[s.status]||'badge-gray'}">${s.status}</span></td>
+      <td><div class="action-row">
+        <button class="btn-sm btn-primary" onclick="updateSchoolStatus('${s.id}','approved')" style="padding:5px 10px;font-size:.7rem">✓</button>
+        <button class="btn-sm" onclick="updateSchoolStatus('${s.id}','rejected')" style="padding:5px 10px;font-size:.7rem;background:var(--red);color:white;border:none;border-radius:6px;cursor:pointer">✕</button>
+      </div></td>
+    </tr>`;
+  }).join('');
+}
+
+async function updateSchoolStatus(id, status) {
+  const data = await apiFetch(`/school/${id}/status`, { method: 'PATCH', body: JSON.stringify({ status }) });
+  if (data.success) { toast(`School ${status}.`, 'success'); loadSchools(); loadStats(); }
+  else toast('Update failed.', 'error');
+}
+
+
+// ── ADMINS ───────────────────────────────────────────────────
+async function loadAdmins() {
+  const data = await apiFetch('/admin/all');
+  if (!data.success) return;
+  const admins = data.admins || [];
+  const tbody  = document.getElementById('adminTableBody');
+  const roleMap = { viewer:'badge-gray', moderator:'badge-blue', manager:'badge-gold', super:'badge-red' };
+  if (!admins.length) { tbody.innerHTML = '<tr><td colspan="6" class="table-empty"><p>No admins found.</p></td></tr>'; return; }
+  tbody.innerHTML = admins.map(a => `<tr>
+    <td><div class="student-cell"><div class="student-avatar" style="background:linear-gradient(135deg,var(--gold),var(--orange))">${(a.firstName[0]+a.lastName[0]).toUpperCase()}</div><div><div class="student-name">${a.firstName} ${a.lastName}</div></div></div></td>
+    <td style="font-size:.82rem">${a.department}</td>
+    <td><span class="badge ${roleMap[a.role]||'badge-gray'}">${a.role}</span></td>
+    <td style="font-size:.78rem;color:var(--muted)">${a.email}</td>
+    <td style="font-size:.75rem;color:var(--muted)">${new Date(a.createdAt).toLocaleDateString('en-KE',{day:'numeric',month:'short',year:'numeric'})}</td>
+    <td><div class="action-row"><button class="action-btn del" title="Remove" onclick="promptDeleteAdmin('${a.id}')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg></button></div></td>
+  </tr>`).join('');
+}
+
+async function promptDeleteAdmin(id) {
+  if (!confirm('Remove this admin account?')) return;
+  const data = await apiFetch(`/admins/${id}`, { method: 'DELETE' });
+  if (data.success) { toast('Admin removed.', 'success'); loadAdmins(); }
+  else toast(data.message || 'Failed.', 'error');
+}
+
+// ── SETTINGS ─────────────────────────────────────────────────
+function toggleCodeView() {
+  const f = document.getElementById('currentCodeDisplay');
+  const b = document.getElementById('codeViewBtn');
+  f.type  = f.type === 'password' ? 'text' : 'password';
+  b.textContent = f.type === 'password' ? 'Show' : 'Hide';
+}
+async function updateAdminCode() {
+  const code = document.getElementById('newAdminCode').value.trim().toUpperCase();
+  if (!code) { toast('Enter a new admin code.', 'error'); return; }
+  const data = await apiFetch('/settings/code', { method: 'PATCH', body: JSON.stringify({ newCode: code }) });
+  if (data.success) { toast('Admin code updated!', 'success'); document.getElementById('newAdminCode').value = ''; }
+  else toast(data.message || 'Failed.', 'error');
+}
+
+// ── MODALS ────────────────────────────────────────────────────
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+document.querySelectorAll('.modal-backdrop').forEach(m => m.addEventListener('click', e => { if (e.target === m) m.classList.remove('open'); }));
+
+// ── TOAST ─────────────────────────────────────────────────────
+function toast(msg, type = 'info') {
+  const icons = { success: '✅', error: '❌', info: 'ℹ️' };
+  const el    = document.createElement('div');
+  el.className = `toast ${type}`;
+  el.innerHTML = `<span>${icons[type]}</span> ${msg}`;
+  document.getElementById('toastWrap').appendChild(el);
+  requestAnimationFrame(() => el.classList.add('show'));
+  setTimeout(() => { el.classList.remove('show'); setTimeout(() => el.remove(), 400); }, 4000);
+}
+
+// ── LOGOUT ────────────────────────────────────────────────────
+function logout() {
+  localStorage.removeItem('admin_token');
+  localStorage.removeItem('admin_user');
+  window.location.href = '/logina';
+}
+
+// ── BOOT ──────────────────────────────────────────────────────
+loadAdminUI();
+loadStats();
+</script>
+</body>
+</html>

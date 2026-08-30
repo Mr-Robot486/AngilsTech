@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AngilsTech – Admin Login</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy: #0d1b2e; --blue: #1a3a8f; --accent: #2563eb;
+      --teal: #0ea5e9; --gold: #f59e0b; --red: #ef4444;
+      --bg: #f0f4ff; --white: #ffffff; --border: #dde3f0;
+      --text: #0d1b2e; --muted: #6b7280;
+    }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
+
+    .login-wrap { width: 100%; max-width: 920px; display: grid; grid-template-columns: 1fr 1fr; border-radius: 20px; overflow: hidden; box-shadow: 0 32px 80px rgba(13,27,46,.18); }
+
+    /* left */
+    .login-left { background: var(--navy); padding: 52px 48px; display: flex; flex-direction: column; justify-content: center; position: relative; overflow: hidden; }
+    .login-left::before { content:''; position:absolute; inset:0; background: radial-gradient(ellipse at 30% 40%, rgba(37,99,235,.3) 0%, transparent 60%), radial-gradient(ellipse at 80% 90%, rgba(14,165,233,.15) 0%, transparent 50%); pointer-events:none; }
+    .ll-logo { display:flex; align-items:center; gap:12px; margin-bottom:52px; position:relative; }
+    .ll-icon { width:42px; height:42px; background:var(--accent); border-radius:10px; display:flex; align-items:center; justify-content:center; }
+    .ll-icon svg { width:22px; height:22px; color:white; }
+    .ll-brand { font-family:'Space Grotesk',sans-serif; font-size:1.15rem; font-weight:800; color:white; }
+    .ll-sub { font-size:.62rem; color:rgba(255,255,255,.4); }
+    .ll-shield { width:72px; height:72px; border-radius:18px; background:rgba(37,99,235,.2); border:1px solid rgba(37,99,235,.35); display:flex; align-items:center; justify-content:center; margin-bottom:24px; position:relative; }
+    .ll-shield svg { width:36px; height:36px; color:var(--teal); }
+    .ll-h1 { font-family:'Space Grotesk',sans-serif; font-size:2rem; font-weight:800; color:white; line-height:1.1; margin-bottom:12px; position:relative; }
+    .ll-h1 em { font-style:normal; color:var(--gold); }
+    .ll-p { font-size:.88rem; color:rgba(255,255,255,.55); line-height:1.75; margin-bottom:40px; position:relative; max-width:280px; }
+    .ll-pills { display:flex; flex-direction:column; gap:10px; position:relative; }
+    .ll-pill { background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1); border-radius:10px; padding:12px 16px; display:flex; align-items:center; gap:12px; }
+    .ll-pill-icon { font-size:.95rem; }
+    .ll-pill-text { font-size:.78rem; color:rgba(255,255,255,.7); font-weight:500; }
+    .ll-pill-text strong { color:white; display:block; font-size:.82rem; margin-bottom:1px; }
+
+    /* right */
+    .login-right { background:var(--white); padding:52px 48px; display:flex; flex-direction:column; justify-content:center; }
+    .lr-eyebrow { display:inline-flex; align-items:center; gap:8px; background:rgba(37,99,235,.08); border:1px solid rgba(37,99,235,.18); border-radius:999px; padding:5px 14px 5px 10px; font-size:.68rem; font-weight:700; letter-spacing:.1em; color:var(--accent); text-transform:uppercase; margin-bottom:20px; }
+    .lr-dot { width:6px; height:6px; border-radius:50%; background:var(--accent); }
+    .lr-title { font-family:'Space Grotesk',sans-serif; font-size:1.7rem; font-weight:800; color:var(--text); margin-bottom:5px; }
+    .lr-sub { font-size:.86rem; color:var(--muted); margin-bottom:32px; }
+    .lr-sub a { color:var(--accent); font-weight:600; text-decoration:none; }
+
+    .server-err { background:#fef2f2; border:1px solid #fca5a5; border-radius:8px; padding:11px 14px; font-size:.82rem; color:var(--red); margin-bottom:18px; display:none; align-items:center; gap:8px; }
+    .server-err.show { display:flex; }
+
+    .field { margin-bottom:18px; }
+    .field-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; }
+    .field label { font-size:.72rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--text); }
+    .forgot { font-size:.75rem; color:var(--accent); text-decoration:none; font-weight:600; }
+    .inp-wrap { position:relative; }
+    .inp-icon { position:absolute; left:13px; top:50%; transform:translateY(-50%); color:var(--muted); display:flex; }
+    .inp-icon svg { width:15px; height:15px; }
+    .field input { width:100%; padding:12px 13px 12px 38px; border:1.5px solid var(--border); border-radius:8px; font-family:'Inter',sans-serif; font-size:.875rem; color:var(--text); background:var(--white); outline:none; transition:border-color .2s, box-shadow .2s; }
+    .field input:focus { border-color:var(--accent); box-shadow:0 0 0 3px rgba(37,99,235,.1); }
+    .field input.err { border-color:var(--red); }
+    .f-err { font-size:.72rem; color:var(--red); margin-top:4px; display:none; }
+    .f-err.show { display:block; }
+    .pw-toggle { position:absolute; right:12px; top:50%; transform:translateY(-50%); background:none; border:none; cursor:pointer; color:var(--muted); display:flex; padding:0; }
+    .pw-toggle svg { width:15px; height:15px; }
+
+    .btn-login { width:100%; padding:13px; border-radius:9px; background:var(--blue); color:white; border:none; cursor:pointer; font-family:'Space Grotesk',sans-serif; font-size:.95rem; font-weight:700; display:flex; align-items:center; justify-content:center; gap:8px; transition:background .2s, transform .15s; }
+    .btn-login:hover:not(:disabled) { background:var(--accent); transform:translateY(-1px); }
+    .btn-login:disabled { opacity:.6; cursor:not-allowed; }
+    .spinner { width:16px; height:16px; border:2px solid rgba(255,255,255,.35); border-top-color:white; border-radius:50%; animation:spin .6s linear infinite; display:none; }
+    .btn-login.loading .spinner { display:block; }
+    @keyframes spin { to { transform:rotate(360deg); } }
+
+    .lr-register { text-align:center; margin-top:20px; font-size:.84rem; color:var(--muted); }
+    .lr-register a { color:var(--accent); font-weight:700; text-decoration:none; }
+
+    @media(max-width:700px) { .login-wrap { grid-template-columns:1fr; } .login-left { display:flex; } .login-right { padding:40px 28px; } }
+  </style>
+</head>
+<body>
+<div class="login-wrap">
+  <!-- LEFT -->
+  <div class="login-left">
+    <div class="ll-logo">
+      <div class="ll-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+      <div><div class="ll-brand">angilsTech</div><div class="ll-sub">Admin Portal</div></div>
+    </div>
+    <div class="ll-shield"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+    <h1 class="ll-h1">Secure<br/><em>Admin Access</em></h1>
+    <p class="ll-p">Sign in to manage students, monitor school registrations, and keep the AngilsTech platform running smoothly.</p>
+    <div class="ll-pills">
+      <div class="ll-pill"><div class="ll-pill-icon">👥</div><div class="ll-pill-text"><strong>Student Management</strong>Monitor, edit and remove enrolments</div></div>
+      <div class="ll-pill"><div class="ll-pill-icon">🏫</div><div class="ll-pill-text"><strong>School Registrations</strong>Approve or reject school entries</div></div>
+      <div class="ll-pill"><div class="ll-pill-icon">📊</div><div class="ll-pill-text"><strong>Live Analytics</strong>Real-time platform statistics</div></div>
+    </div>
+  </div>
+
+  <!-- RIGHT -->
+  <div class="login-right">
+    <div class="lr-eyebrow"><span class="lr-dot"></span>Admin Portal</div>
+    <h2 class="lr-title">Sign in</h2>
+    <p class="lr-sub">No account yet? <a href="/registera">Register as admin</a></p>
+
+    <div class="server-err" id="sErr"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><span id="sErrMsg">Invalid credentials.</span></div>
+
+    <div class="field" id="fg-email">
+      <label>Email Address</label>
+      <div class="inp-wrap">
+        <div class="inp-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+        <input type="email" id="email" placeholder="admin@angilstech.org" autocomplete="email"/>
+      </div>
+      <div class="f-err" id="eErr">Enter a valid email address.</div>
+    </div>
+
+    <div class="field" id="fg-password">
+      <div class="field-top">
+        <label>Password</label>
+        <a class="forgot" href="#">Forgot password?</a>
+      </div>
+      <div class="inp-wrap">
+        <div class="inp-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+        <input type="password" id="password" placeholder="Your password" autocomplete="current-password"/>
+        <button class="pw-toggle" onclick="togglePw()" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+      </div>
+      <div class="f-err" id="pErr">Password is required.</div>
+    </div>
+
+    <button class="btn-login" id="loginBtn" onclick="handleLogin()">
+      <div class="spinner"></div>
+      <span>Sign In to Admin Portal →</span>
+    </button>
+    <p class="lr-register">Need an admin account? <a href="/registera">Register here</a></p>
+  </div>
+</div>
+
+<script>
+  const BACKEND = 'http://localhost:5000/api/admin';
+  function togglePw() { const p=document.getElementById('password'); p.type=p.type==='password'?'text':'password'; }
+
+  async function handleLogin() {
+    const email=document.getElementById('email').value.trim();
+    const password=document.getElementById('password').value;
+    let ok=true;
+    ['eErr','pErr'].forEach(e=>document.getElementById(e).classList.remove('show'));
+    document.getElementById('sErr').classList.remove('show');
+    ['email','password'].forEach(i=>document.getElementById(i).classList.remove('err'));
+
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){document.getElementById('eErr').classList.add('show');document.getElementById('email').classList.add('err');ok=false;}
+    if(!password){document.getElementById('pErr').classList.add('show');document.getElementById('password').classList.add('err');ok=false;}
+    if(!ok)return;
+
+    const btn=document.getElementById('loginBtn');
+    btn.disabled=true;btn.classList.add('loading');
+    try {
+      const res=await fetch(`${BACKEND}/logina`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,password})});
+      const data=await res.json();
+      if(data.success){
+        localStorage.setItem('admin_token',data.token);
+        localStorage.setItem('admin_user',JSON.stringify(data.admin));
+        window.location.href='/dashboarda';
+      } else {
+        document.getElementById('sErrMsg').textContent=data.message||'Invalid credentials.';
+        document.getElementById('sErr').classList.add('show');
+      }
+    } catch { document.getElementById('sErrMsg').textContent='Connection error. Is the server running?'; document.getElementById('sErr').classList.add('show'); }
+    finally { btn.disabled=false;btn.classList.remove('loading'); }
+  }
+
+  document.addEventListener('keydown',e=>{if(e.key==='Enter')handleLogin();});
+
+  // Show reg success message
+  const msg=sessionStorage.getItem('admin_reg_msg');
+  if(msg){
+    sessionStorage.removeItem('admin_reg_msg');
+    setTimeout(()=>{
+      const t=document.createElement('div');
+      t.style.cssText='position:fixed;bottom:24px;right:24px;background:#0d1b2e;color:white;padding:14px 20px;border-radius:10px;font-size:.84rem;border-left:3px solid #10b981;box-shadow:0 8px 24px rgba(0,0,0,.2);z-index:9999;max-width:320px;';
+      t.textContent='✅ '+msg; document.body.appendChild(t);
+      setTimeout(()=>t.remove(),5000);
+    },300);
+  }
+
+  if(localStorage.getItem('admin_token'))window.location.href='/dashboarda';
+</script>
+</body>
+</html>

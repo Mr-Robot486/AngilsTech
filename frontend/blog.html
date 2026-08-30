@@ -1,0 +1,1443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AngilsTech Blog – DevOps, Cloud & Career Insights</title>
+  <meta name="description" content="Practical guides, career tips, and tech insights for Africa's next generation of DevOps and Cloud engineers."/>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    /* ── RESET & TOKENS ───────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:    #0d1b2e;
+      --blue:    #1a3a8f;
+      --accent:  #2563eb;
+      --teal:    #0ea5e9;
+      --gold:    #650bf5;
+      --green:   #c2ebe5;
+      --red:     #6344ef;
+      --purple:  #8b5cf6;
+      --orange:  #cbeee4;
+      --bg:      #f8f9fe;
+      --card:    #ffffff;
+      --border:  #e2e8f0;
+      --text:    #0d1b2e;
+      --body:    #374151;
+      --muted:   #64748b;
+      --HF:      'Space Grotesk', sans-serif;
+      --BF:      'Inter', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+    body  { font-family: var(--BF); background: var(--bg); color: var(--text); line-height: 1.6; }
+    a { text-decoration: none; color: inherit; }
+    img { display: block; max-width: 100%; }
+
+    /* ── NAV ─────────────────────────────────────────────────── */
+    .nav {
+      background: var(--navy);
+      position: sticky; top: 0; z-index: 200;
+      border-bottom: 1px solid rgba(238, 245, 244, 0.07);
+    }
+    .nav-inner {
+      max-width: 1200px; margin: 0 auto;
+      padding: 0 28px; height: 68px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo { display: flex; align-items: center; gap: 11px; }
+    .nav-logo-icon {
+      width: 38px; height: 38px; background: var(--accent);
+      border-radius: 9px; display: flex; align-items: center; justify-content: center;
+    }
+    .nav-logo-icon svg { width: 20px; height: 20px; color: white; }
+    .nav-logo-name { font-family: var(--HF); font-size: 1.1rem; font-weight: 800; color: white; }
+    .nav-logo-tag  { font-size: .6rem; color: rgba(255,255,255,.4); display: block; letter-spacing: .05em; }
+
+    .nav-links { display: flex; align-items: center; gap: 4px; }
+    .nav-links a {
+      font-size: .84rem; font-weight: 500; color: rgba(255,255,255,.6);
+      padding: 7px 14px; border-radius: 7px;
+      transition: background .15s, color .15s;
+    }
+    .nav-links a:hover { background: rgba(255,255,255,.08); color: white; }
+    .nav-links a.active { color: white; font-weight: 600; }
+
+    .nav-right { display: flex; align-items: center; gap: 12px; }
+    .nav-search {
+      position: relative;
+      display: flex; align-items: center;
+    }
+    .nav-search-icon {
+      position: absolute; left: 11px; color: rgba(255,255,255,.4);
+    }
+    .nav-search-icon svg { width: 15px; height: 15px; }
+    .nav-search input {
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 8px;
+      padding: 8px 12px 8px 34px;
+      color: white; font-family: var(--BF); font-size: .82rem;
+      outline: none; width: 200px;
+      transition: background .2s, border-color .2s, width .3s;
+    }
+    .nav-search input::placeholder { color: rgba(255,255,255,.3); }
+    .nav-search input:focus {
+      background: rgba(255,255,255,.13);
+      border-color: rgba(37,99,235,.6);
+      width: 260px;
+    }
+    .btn-subscribe {
+      background: var(--accent); color: white;
+      padding: 8px 18px; border-radius: 8px;
+      font-family: var(--HF); font-size: .82rem; font-weight: 700;
+      border: none; cursor: pointer;
+      transition: background .2s, transform .15s;
+      white-space: nowrap;
+    }
+    .btn-subscribe:hover { background: #1d4ed8; transform: translateY(-1px); }
+
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      background: none; border: none; cursor: pointer; padding: 4px;
+    }
+    .hamburger span { width: 22px; height: 2px; background: white; border-radius: 2px; display: block; transition: .3s; }
+
+    /* Mobile nav */
+    .mobile-nav {
+      display: none; flex-direction: column;
+      background: #0a1624; border-top: 1px solid rgba(255,255,255,.06);
+      padding: 12px 20px 20px;
+    }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav a {
+      font-size: .9rem; font-weight: 500; color: rgba(255,255,255,.6);
+      padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,.05);
+    }
+    .mobile-nav a:last-child { border-bottom: none; }
+    .mobile-nav a:hover { color: white; }
+
+    /* ── HERO BANNER ─────────────────────────────────────────── */
+    .hero {
+      background: var(--navy);
+      padding: 64px 28px 0;
+      overflow: hidden; position: relative;
+    }
+    .hero::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 70% 50%, rgba(37,99,235,.22) 0%, transparent 60%),
+                  radial-gradient(ellipse at 20% 80%, rgba(14,165,233,.12) 0%, transparent 50%);
+      pointer-events: none;
+    }
+    .hero-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 420px;
+      gap: 48px; align-items: end;
+      position: relative; z-index: 1;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      border: 1px solid rgba(37,99,235,.4);
+      background: rgba(37,99,235,.12);
+      border-radius: 999px; padding: 5px 14px 5px 10px;
+      font-size: .68rem; font-weight: 700; letter-spacing: .12em;
+      color: var(--teal); text-transform: uppercase; margin-bottom: 18px;
+    }
+    .hero-eyebrow-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--teal); }
+
+    .hero-title {
+      font-family: var(--HF); font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 800; color: white; line-height: 1.1; margin-bottom: 18px;
+    }
+    .hero-title .hl { color: var(--gold); }
+
+    .hero-desc { font-size: 1rem; color: rgba(255,255,255,.6); line-height: 1.75; max-width: 500px; margin-bottom: 32px; }
+
+    .hero-meta { display: flex; align-items: center; gap: 24px; margin-bottom: 48px; }
+    .hero-stat strong { font-family: var(--HF); font-size: 1.5rem; font-weight: 800; color: white; display: block; line-height: 1; }
+    .hero-stat span { font-size: .72rem; color: rgba(255,255,255,.4); font-weight: 500; }
+    .hero-divider { width: 1px; height: 36px; background: rgba(255,255,255,.1); }
+
+    /* Featured post card (hero right) */
+    .hero-featured {
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 16px 16px 0 0;
+      overflow: hidden; cursor: pointer;
+      transition: transform .2s;
+    }
+    .hero-featured:hover { transform: translateY(-4px); }
+    .hero-featured-img {
+      height: 180px; position: relative; overflow: hidden;
+      background: linear-gradient(135deg, #1a3a8f 0%, #0ea5e9 100%);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .hero-featured-img-pattern {
+      position: absolute; inset: 0; opacity: .15;
+      background-image: repeating-linear-gradient(45deg, white 0, white 1px, transparent 0, transparent 50%);
+      background-size: 20px 20px;
+    }
+    .hero-featured-icon { font-size: 3.5rem; position: relative; z-index: 1; }
+    .hero-featured-body { padding: 20px; }
+    .hero-featured-cat {
+      font-size: .65rem; font-weight: 700; letter-spacing: .1em;
+      text-transform: uppercase; color: var(--gold); margin-bottom: 8px;
+    }
+    .hero-featured-title {
+      font-family: var(--HF); font-size: 1rem; font-weight: 700;
+      color: white; line-height: 1.35; margin-bottom: 10px;
+    }
+    .hero-featured-meta { display: flex; align-items: center; gap: 10px; font-size: .72rem; color: rgba(255,255,255,.4); }
+
+    /* ── CATEGORY TABS ───────────────────────────────────────── */
+    .cats-wrap { background: var(--card); border-bottom: 1px solid var(--border); position: sticky; top: 68px; z-index: 100; }
+    .cats-inner {
+      max-width: 1200px; margin: 0 auto;
+      padding: 0 28px;
+      display: flex; align-items: center; gap: 4px;
+      overflow-x: auto; scrollbar-width: none;
+    }
+    .cats-inner::-webkit-scrollbar { display: none; }
+    .cat-tab {
+      padding: 14px 18px; border: none; background: none; cursor: pointer;
+      font-family: var(--BF); font-size: .84rem; font-weight: 600;
+      color: var(--muted); white-space: nowrap;
+      border-bottom: 2.5px solid transparent;
+      transition: color .15s, border-color .15s;
+      display: flex; align-items: center; gap: 7px;
+    }
+    .cat-tab .cat-count {
+      font-size: .65rem; font-weight: 700; padding: 2px 7px;
+      border-radius: 999px; background: var(--bg);
+    }
+    .cat-tab:hover { color: var(--text); }
+    .cat-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+    .cat-tab.active .cat-count { background: #dbeafe; color: var(--accent); }
+
+    /* ── MAIN LAYOUT ─────────────────────────────────────────── */
+    .site-body { max-width: 1200px; margin: 0 auto; padding: 48px 28px; display: grid; grid-template-columns: 1fr 320px; gap: 48px; }
+
+    /* ── POST GRID ───────────────────────────────────────────── */
+    .posts-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
+    .posts-header h2 { font-family: var(--HF); font-size: 1.1rem; font-weight: 700; }
+    .sort-select {
+      padding: 7px 12px; border: 1.5px solid var(--border); border-radius: 7px;
+      font-family: var(--BF); font-size: .8rem; color: var(--muted);
+      background: var(--card); outline: none; cursor: pointer;
+    }
+
+    .posts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+
+    .post-card {
+      background: var(--card); border-radius: 14px;
+      border: 1px solid var(--border);
+      overflow: hidden; cursor: pointer;
+      transition: box-shadow .2s, transform .2s;
+      display: flex; flex-direction: column;
+    }
+    .post-card:hover { box-shadow: 0 8px 32px rgba(13,27,46,.1); transform: translateY(-3px); }
+
+    /* Category colour stripe */
+    .post-stripe { height: 4px; flex-shrink: 0; }
+    .stripe-devops    { background: linear-gradient(90deg, var(--accent), var(--teal)); }
+    .stripe-cloud     { background: linear-gradient(90deg, var(--purple), var(--teal)); }
+    .stripe-security  { background: linear-gradient(90deg, var(--red), var(--orange)); }
+    .stripe-career    { background: linear-gradient(90deg, var(--gold), var(--orange)); }
+    .stripe-data      { background: linear-gradient(90deg, var(--green), var(--teal)); }
+    .stripe-linux     { background: linear-gradient(90deg, var(--navy), var(--blue)); }
+
+    .post-img {
+      height: 150px; display: flex; align-items: center; justify-content: center;
+      font-size: 3rem; position: relative; overflow: hidden;
+      flex-shrink: 0;
+    }
+    .post-img-pattern {
+      position: absolute; inset: 0; opacity: .08;
+      background-image: repeating-linear-gradient(45deg, currentColor 0, currentColor 1px, transparent 0, transparent 50%);
+      background-size: 18px 18px;
+    }
+
+    .post-body { padding: 18px; flex: 1; display: flex; flex-direction: column; }
+    .post-cat {
+      font-size: .65rem; font-weight: 700; letter-spacing: .1em;
+      text-transform: uppercase; margin-bottom: 8px;
+    }
+    .cat-devops   { color: var(--accent); }
+    .cat-cloud    { color: var(--purple); }
+    .cat-security { color: var(--red); }
+    .cat-career   { color: var(--gold); }
+    .cat-data     { color: var(--green); }
+    .cat-linux    { color: var(--blue); }
+
+    .post-title {
+      font-family: var(--HF); font-size: .96rem; font-weight: 700;
+      color: var(--text); line-height: 1.35; margin-bottom: 8px;
+    }
+    .post-excerpt { font-size: .8rem; color: var(--muted); line-height: 1.65; flex: 1; margin-bottom: 14px; }
+
+    .post-footer { display: flex; align-items: center; justify-content: space-between; padding-top: 12px; border-top: 1px solid var(--border); }
+    .post-author { display: flex; align-items: center; gap: 8px; }
+    .author-avatar {
+      width: 28px; height: 28px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--HF); font-size: .65rem; font-weight: 800; color: white;
+      flex-shrink: 0;
+    }
+    .author-name  { font-size: .74rem; font-weight: 600; color: var(--text); }
+    .author-date  { font-size: .68rem; color: var(--muted); }
+    .post-read    { font-size: .7rem; color: var(--muted); white-space: nowrap; }
+
+    /* Full-width featured card */
+    .post-card.wide { grid-column: 1 / -1; flex-direction: row; }
+    .post-card.wide .post-stripe { width: 5px; height: auto; flex-shrink: 0; border-radius: 0; }
+    .post-card.wide .post-img { width: 220px; height: auto; min-height: 160px; flex-shrink: 0; border-radius: 0; font-size: 3.5rem; }
+    .post-card.wide .post-body { padding: 24px; }
+    .post-card.wide .post-title { font-size: 1.1rem; }
+    .post-card.wide .post-excerpt { font-size: .84rem; }
+
+    .load-more-wrap { text-align: center; margin-top: 32px; }
+    .btn-load-more {
+      background: none; border: 1.5px solid var(--border);
+      padding: 12px 32px; border-radius: 9px;
+      font-family: var(--HF); font-size: .88rem; font-weight: 700;
+      color: var(--muted); cursor: pointer;
+      transition: border-color .15s, color .15s, background .15s;
+    }
+    .btn-load-more:hover { border-color: var(--accent); color: var(--accent); background: #dbeafe20; }
+
+    /* ── SIDEBAR ─────────────────────────────────────────────── */
+    .sidebar { display: flex; flex-direction: column; gap: 28px; }
+
+    .widget { background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+    .widget-header {
+      padding: 18px 20px 14px;
+      border-bottom: 1px solid var(--border);
+      font-family: var(--HF); font-size: .88rem; font-weight: 700;
+    }
+    .widget-body { padding: 16px 20px 20px; }
+
+    /* Newsletter widget */
+    .newsletter-widget {
+      background: linear-gradient(135deg, var(--blue) 0%, var(--accent) 100%);
+      border: none; color: white; padding: 24px;
+    }
+    .newsletter-widget h3 { font-family: var(--HF); font-size: 1.05rem; font-weight: 700; margin-bottom: 8px; }
+    .newsletter-widget p { font-size: .82rem; opacity: .8; line-height: 1.65; margin-bottom: 18px; }
+    .newsletter-input {
+      width: 100%; padding: 10px 14px; border-radius: 8px;
+      border: none; font-family: var(--BF); font-size: .84rem;
+      outline: none; margin-bottom: 10px;
+    }
+    .newsletter-input::placeholder { color: var(--muted); }
+    .btn-nl {
+      width: 100%; padding: 10px; border-radius: 8px;
+      background: white; color: var(--blue); border: none; cursor: pointer;
+      font-family: var(--HF); font-size: .84rem; font-weight: 700;
+      transition: background .15s;
+    }
+    .btn-nl:hover { background: #f0f4ff; }
+    .nl-note { font-size: .68rem; opacity: .55; margin-top: 8px; text-align: center; }
+
+    /* Popular posts */
+    .pop-list { display: flex; flex-direction: column; gap: 0; }
+    .pop-item {
+      display: flex; align-items: flex-start; gap: 12px;
+      padding: 12px 0; border-bottom: 1px solid var(--border); cursor: pointer;
+    }
+    .pop-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .pop-item:hover .pop-title { color: var(--accent); }
+    .pop-num {
+      font-family: var(--HF); font-size: 1.4rem; font-weight: 800;
+      color: var(--border); line-height: 1; flex-shrink: 0; min-width: 28px;
+    }
+    .pop-title { font-size: .83rem; font-weight: 600; color: var(--text); line-height: 1.4; margin-bottom: 4px; transition: color .15s; }
+    .pop-meta  { font-size: .7rem; color: var(--muted); }
+
+    /* Tags */
+    .tag-cloud { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag {
+      font-size: .72rem; font-weight: 600; padding: 5px 12px;
+      border-radius: 999px; border: 1.5px solid var(--border);
+      color: var(--muted); cursor: pointer; transition: .15s;
+    }
+    .tag:hover { border-color: var(--accent); color: var(--accent); background: #dbeafe20; }
+
+    /* Authors */
+    .author-list { display: flex; flex-direction: column; gap: 14px; }
+    .author-item { display: flex; align-items: center; gap: 12px; }
+    .author-item-avatar {
+      width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--HF); font-weight: 800; font-size: .88rem; color: white;
+    }
+    .author-item-name { font-size: .86rem; font-weight: 600; margin-bottom: 2px; }
+    .author-item-role { font-size: .72rem; color: var(--muted); }
+    .author-item-posts { margin-left: auto; font-size: .7rem; color: var(--muted); white-space: nowrap; }
+
+    /* ── POST MODAL (reader view) ─────────────────────────────── */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(13,27,46,.65);
+      z-index: 500; display: none; align-items: flex-start; justify-content: center;
+      padding: 32px 20px; overflow-y: auto;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--card); border-radius: 18px;
+      width: 100%; max-width: 740px;
+      box-shadow: 0 32px 80px rgba(0,0,0,.28);
+      overflow: hidden; margin: auto;
+    }
+    .modal-hero {
+      height: 220px; display: flex; align-items: center; justify-content: center;
+      font-size: 5rem; position: relative; overflow: hidden;
+    }
+    .modal-hero-pattern {
+      position: absolute; inset: 0; opacity: .08;
+      background-image: repeating-linear-gradient(45deg, white 0, white 1px, transparent 0, transparent 50%);
+      background-size: 20px 20px;
+    }
+    .modal-header { padding: 32px 40px 0; }
+    .modal-cat { font-size: .7rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 12px; }
+    .modal-title { font-family: var(--HF); font-size: 1.7rem; font-weight: 800; line-height: 1.2; margin-bottom: 20px; }
+    .modal-byline { display: flex; align-items: center; gap: 14px; padding-bottom: 24px; border-bottom: 1px solid var(--border); }
+    .modal-byline-avatar { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: var(--HF); font-weight: 800; font-size: .88rem; color: white; flex-shrink: 0; }
+    .modal-byline-name { font-size: .86rem; font-weight: 600; }
+    .modal-byline-meta { font-size: .74rem; color: var(--muted); }
+    .modal-close {
+      position: absolute; top: 20px; right: 20px;
+      width: 36px; height: 36px; border-radius: 50%;
+      background: rgba(255,255,255,.15); border: none; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; color: white;
+      font-size: 1.2rem; transition: background .15s;
+    }
+    .modal-close:hover { background: rgba(255,255,255,.25); }
+    .modal-body { padding: 28px 40px 40px; }
+    .modal-body p { font-size: .95rem; color: var(--body); line-height: 1.8; margin-bottom: 18px; }
+    .modal-body h3 { font-family: var(--HF); font-size: 1.1rem; font-weight: 700; margin: 28px 0 12px; color: var(--text); }
+    .modal-body ul { margin: 0 0 18px 20px; }
+    .modal-body li { font-size: .95rem; color: var(--body); line-height: 1.8; margin-bottom: 6px; }
+    .modal-body code {
+      background: #f1f5f9; border: 1px solid var(--border);
+      border-radius: 5px; padding: 2px 7px;
+      font-size: .85rem; font-family: 'Courier New', monospace; color: var(--accent);
+    }
+    .modal-body pre {
+      background: var(--navy); border-radius: 10px; padding: 20px;
+      overflow-x: auto; margin: 18px 0;
+    }
+    .modal-body pre code {
+      background: none; border: none; color: #a5f3fc;
+      font-size: .84rem; padding: 0;
+    }
+    .modal-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--border); }
+
+    /* ── NEWSLETTER BAND ─────────────────────────────────────── */
+    .nl-band {
+      background: var(--navy); padding: 72px 28px; text-align: center;
+      position: relative; overflow: hidden;
+    }
+    .nl-band::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 50% 100%, rgba(37,99,235,.25) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .nl-band-inner { max-width: 520px; margin: 0 auto; position: relative; }
+    .nl-band h2 { font-family: var(--HF); font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 800; color: white; margin-bottom: 12px; }
+    .nl-band p { color: rgba(255,255,255,.6); font-size: .95rem; line-height: 1.7; margin-bottom: 32px; }
+    .nl-band-form { display: flex; gap: 10px; max-width: 420px; margin: 0 auto; }
+    .nl-band-form input {
+      flex: 1; padding: 12px 16px; border-radius: 9px;
+      border: 1px solid rgba(255,255,255,.15);
+      background: rgba(255,255,255,.08); color: white;
+      font-family: var(--BF); font-size: .88rem; outline: none;
+      transition: border-color .2s;
+    }
+    .nl-band-form input::placeholder { color: rgba(255,255,255,.35); }
+    .nl-band-form input:focus { border-color: rgba(37,99,235,.7); }
+    .nl-band-form button {
+      background: var(--accent); color: white; border: none;
+      padding: 12px 22px; border-radius: 9px; cursor: pointer;
+      font-family: var(--HF); font-size: .88rem; font-weight: 700;
+      white-space: nowrap; transition: background .2s;
+    }
+    .nl-band-form button:hover { background: #1d4ed8; }
+    .nl-success { color: var(--green); font-size: .84rem; margin-top: 12px; display: none; }
+
+    /* ── FOOTER ─────────────────────────────────────────────── */
+    footer { background: #060e19; color: #94a3b8; }
+    .footer-top {
+      max-width: 1200px; margin: 0 auto;
+      padding: 52px 28px 40px;
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px;
+    }
+    .footer-brand-name { font-family: var(--HF); font-size: 1.1rem; font-weight: 800; color: white; margin-bottom: 3px; }
+    .footer-brand-sub  { font-size: .65rem; color: rgba(255,255,255,.3); margin-bottom: 14px; letter-spacing: .06em; }
+    .footer-brand-desc { font-size: .82rem; line-height: 1.7; max-width: 240px; }
+    .footer-col h4 { font-family: var(--HF); font-size: .78rem; font-weight: 700; color: white; margin-bottom: 14px; letter-spacing: .06em; text-transform: uppercase; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .footer-col li a { font-size: .82rem; color: #94a3b8; transition: color .15s; }
+    .footer-col li a:hover { color: white; }
+    .footer-bottom { border-top: 1px solid #1e293b; padding: 18px 28px; max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+    .footer-bottom p { font-size: .75rem; color: #475569; }
+    .footer-socials { display: flex; gap: 10px; }
+    .social-btn {
+      width: 32px; height: 32px; border-radius: 7px;
+      background: rgba(255,255,255,.05); border: 1px solid #1e293b;
+      display: flex; align-items: center; justify-content: center;
+      color: #475569; cursor: pointer; transition: .15s; font-size: .8rem;
+    }
+    .social-btn:hover { background: rgba(37,99,235,.2); color: var(--teal); border-color: rgba(37,99,235,.3); }
+
+    /* ── TOAST ───────────────────────────────────────────────── */
+    .toast-wrap { position: fixed; bottom: 24px; right: 24px; display: flex; flex-direction: column; gap: 10px; z-index: 9999; }
+    .toast {
+      background: var(--navy); color: white; padding: 12px 18px; border-radius: 10px;
+      font-size: .83rem; font-weight: 500; display: flex; align-items: center; gap: 10px;
+      box-shadow: 0 8px 24px rgba(0,0,0,.2);
+      opacity: 0; transform: translateY(12px); transition: .3s;
+    }
+    .toast.show { opacity: 1; transform: none; }
+    .toast.success { border-left: 3px solid var(--green); }
+    .toast.info    { border-left: 3px solid var(--teal); }
+
+    /* ── RESPONSIVE ──────────────────────────────────────────── */
+    @media (max-width: 1024px) {
+      .site-body { grid-template-columns: 1fr; }
+      .sidebar { display: grid; grid-template-columns: 1fr 1fr; }
+      .newsletter-widget { grid-column: 1 / -1; }
+    }
+    @media (max-width: 900px) {
+      .hero-inner { grid-template-columns: 1fr; }
+      .hero-featured { border-radius: 14px; margin-bottom: 0; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 720px) {
+      .posts-grid { grid-template-columns: 1fr; }
+      .post-card.wide { flex-direction: column; }
+      .post-card.wide .post-stripe { width: auto; height: 4px; }
+      .post-card.wide .post-img { width: 100%; height: 140px; }
+      .nav-links, .nav-search, .btn-subscribe { display: none; }
+      .hamburger { display: flex; }
+      .sidebar { grid-template-columns: 1fr; }
+      .modal-header, .modal-body { padding: 20px 24px; }
+      .modal-hero { height: 160px; font-size: 3.5rem; }
+    }
+    @media (max-width: 540px) {
+      .footer-top { grid-template-columns: 1fr; }
+      .nl-band-form { flex-direction: column; }
+      .hero { padding: 40px 20px 0; }
+      .site-body { padding: 32px 20px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV ──────────────────────────────────────────────────── -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="angilstech.html" class="nav-logo">
+      <div class="nav-logo-icon">
+        <img src="logo2.png" width="100%" height="100%">
+      </div>
+      <div>
+        <div class="nav-logo-name">angilsTech</div>
+        <span class="nav-logo-tag">DevOps · Cloud · Career</span>
+      </div>
+    </a>
+
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="#" class="active">Blog</a>
+      <a href="index.html#programs">Programs</a>
+      <a href="index.html#ccts">Contact</a>
+    </div>
+
+    <div class="nav-right">
+      <div class="nav-search">
+        <div class="nav-search-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
+        <input type="text" id="searchInput" placeholder="Search articles…" oninput="filterPosts()"/>
+      </div>
+      <button class="btn-subscribe" onclick="document.getElementById('nlEmail').focus()">Subscribe →</button>
+    </div>
+
+    <button class="hamburger" id="hamburger" onclick="toggleMobileNav()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <nav class="mobile-nav" id="mobileNav">
+    <a href="index.html">Home</a>
+    <a href="#">Blog</a>
+    <a href="index.html#programs">Programs</a>
+    <a href="index.html#ccts">Contact</a>
+    <a href="#nlSection">Subscribe to Newsletter</a>
+  </nav>
+</nav>
+
+<!-- ── HERO ──────────────────────────────────────────────────── -->
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-eyebrow"><span class="hero-eyebrow-dot"></span>The AngilsTech Blog</div>
+      <h1 class="hero-title">Practical knowledge<br/>for <span class="hl">Africa's tech builders</span></h1>
+      <p class="hero-desc">Guides, tutorials, and career insights from the AngilsTech team and alumni — covering DevOps, Cloud, Cybersecurity, AI, and breaking into tech in Kenya and beyond.</p>
+      <div class="hero-meta">
+        <div class="hero-stat"><strong id="totalPostsCount">18</strong><span>Articles published</span></div>
+        <div class="hero-divider"></div>
+        <div class="hero-stat"><strong>6</strong><span>Topics covered</span></div>
+        <div class="hero-divider"></div>
+        <div class="hero-stat"><strong>8</strong><span>Expert authors</span></div>
+      </div>
+    </div>
+    <div class="hero-featured" onclick="openPost(0)">
+      <div class="hero-featured-img" style="background:linear-gradient(135deg,#1a3a8f,#0ea5e9)">
+        <div class="hero-featured-img-pattern"></div>
+        <span style="font-size:3.5rem;position:relative;z-index:1">⚙️</span>
+      </div>
+      <div class="hero-featured-body">
+        <div class="hero-featured-cat">⭐ Featured · DevOps</div>
+        <div class="hero-featured-title">From Zero to CI/CD: Setting Up Your First GitHub Actions Pipeline in Kenya's Dev Environment</div>
+        <div class="hero-featured-meta">
+          <span>Turtius Kabugi</span> <span>·</span> <span>12 min read</span> <span>·</span> <span>Jul 28, 2026</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CATEGORY TABS ──────────────────────────────────────────── -->
+<div class="cats-wrap">
+  <div class="cats-inner">
+    <button class="cat-tab active" onclick="filterCat('all', this)">All <span class="cat-count" id="countAll">18</span></button>
+    <button class="cat-tab" onclick="filterCat('devops', this)">⚙️ DevOps <span class="cat-count" id="countDevops">5</span></button>
+    <button class="cat-tab" onclick="filterCat('cloud', this)">☁️ Cloud <span class="cat-count" id="countCloud">4</span></button>
+    <button class="cat-tab" onclick="filterCat('security', this)">🔐 Security <span class="cat-count" id="countSecurity">3</span></button>
+    <button class="cat-tab" onclick="filterCat('career', this)">💼 Career <span class="cat-count" id="countCareer">3</span></button>
+    <button class="cat-tab" onclick="filterCat('data', this)">🤖 AI & Data <span class="cat-count" id="countData">2</span></button>
+    <button class="cat-tab" onclick="filterCat('linux', this)">🐧 Linux <span class="cat-count" id="countLinux">1</span></button>
+  </div>
+</div>
+
+<!-- ── MAIN BODY ──────────────────────────────────────────────── -->
+<div class="site-body">
+
+  <!-- POSTS -->
+  <main>
+    <div class="posts-header">
+      <h2 id="postsLabel">All Articles</h2>
+      <select class="sort-select" onchange="sortPosts(this.value)">
+        <option value="newest">Newest first</option>
+        <option value="popular">Most popular</option>
+        <option value="read">Quickest read</option>
+      </select>
+    </div>
+
+    <div class="posts-grid" id="postsGrid"></div>
+
+    <div class="load-more-wrap" id="loadMoreWrap">
+      <button class="btn-load-more" onclick="loadMore()">Load more articles ↓</button>
+    </div>
+  </main>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+
+    <!-- Newsletter -->
+    <div class="widget newsletter-widget">
+      <h3>📬 Get articles in your inbox</h3>
+      <p>Join 2,400+ tech professionals getting weekly DevOps and Cloud insights from AngilsTech.</p>
+      <input class="newsletter-input" type="email" id="sidebarEmail" placeholder="your@email.com"/>
+      <button class="btn-nl" onclick="subscribeEmail('sidebarEmail')">Subscribe — it's free</button>
+      <div class="nl-note">No spam. Unsubscribe any time.</div>
+    </div>
+
+    <!-- Popular posts -->
+    <div class="widget">
+      <div class="widget-header">🔥 Popular this week</div>
+      <div class="widget-body">
+        <div class="pop-list" id="popularList"></div>
+      </div>
+    </div>
+
+    <!-- Authors -->
+    <div class="widget">
+      <div class="widget-header">✍️ Our Authors</div>
+      <div class="widget-body">
+        <div class="author-list">
+          <div class="author-item">
+            <div class="author-item-avatar" style="background:linear-gradient(135deg,#2563eb,#0ea5e9)">TK</div>
+            <div><div class="author-item-name">Turtius Kabugi</div><div class="author-item-role">DevOps Lead, AngilsTech</div></div>
+            <div class="author-item-posts">6 posts</div>
+          </div>
+          <div class="author-item">
+            <div class="author-item-avatar" style="background:linear-gradient(135deg,#8b5cf6,#0ea5e9)">EA</div>
+            <div><div class="author-item-name">Elvis Aden</div><div class="author-item-role">Cloud Engineer</div></div>
+            <div class="author-item-posts">4 posts</div>
+          </div>
+          <div class="author-item">
+            <div class="author-item-avatar" style="background:linear-gradient(135deg,#10b981,#0ea5e9)">SM</div>
+            <div><div class="author-item-name">Sheddy Mboya</div><div class="author-item-role">SRE & Linux Expert</div></div>
+            <div class="author-item-posts">4 posts</div>
+          </div>
+          <div class="author-item">
+            <div class="author-item-avatar" style="background:linear-gradient(135deg,#f59e0b,#f97316)">VA</div>
+            <div><div class="author-item-name">Vivian Awach</div><div class="author-item-role">Career Coach</div></div>
+            <div class="author-item-posts">4 posts</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tags -->
+    <div class="widget">
+      <div class="widget-header">🏷️ Browse by tag</div>
+      <div class="widget-body">
+        <div class="tag-cloud">
+          <span class="tag" onclick="searchTag('Kubernetes')">Kubernetes</span>
+          <span class="tag" onclick="searchTag('Docker')">Docker</span>
+          <span class="tag" onclick="searchTag('AWS')">AWS</span>
+          <span class="tag" onclick="searchTag('Terraform')">Terraform</span>
+          <span class="tag" onclick="searchTag('CI/CD')">CI/CD</span>
+          <span class="tag" onclick="searchTag('Python')">Python</span>
+          <span class="tag" onclick="searchTag('Linux')">Linux</span>
+          <span class="tag" onclick="searchTag('Career')">Career</span>
+          <span class="tag" onclick="searchTag('GCP')">GCP</span>
+          <span class="tag" onclick="searchTag('Azure')">Azure</span>
+          <span class="tag" onclick="searchTag('Security')">Security</span>
+          <span class="tag" onclick="searchTag('Salary')">Salary</span>
+          <span class="tag" onclick="searchTag('Remote')">Remote Work</span>
+          <span class="tag" onclick="searchTag('AI')">AI/ML</span>
+        </div>
+      </div>
+    </div>
+
+  </aside>
+</div>
+
+<!-- ── NEWSLETTER BAND ────────────────────────────────────────── -->
+<section class="nl-band" id="nlSection">
+  <div class="nl-band-inner">
+    <h2>Never miss a tutorial</h2>
+    <p>Get practical DevOps and Cloud guides delivered every Wednesday morning — written by engineers who've done the work in the Kenyan and global tech market.</p>
+    <div class="nl-band-form">
+      <input type="email" id="nlEmail" placeholder="Enter your email address"/>
+      <button onclick="subscribeEmail('nlEmail')">Subscribe free →</button>
+    </div>
+    <p class="nl-success" id="nlSuccess">✅ You're subscribed! Check your inbox.</p>
+  </div>
+</section>
+
+<!-- ── FOOTER ─────────────────────────────────────────────────── -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand-name">angilsTech</div>
+      <div class="footer-brand-sub">DevOps · Cloud · Job Outsourcing</div>
+      <p class="footer-brand-desc">Empowering Africa's next generation of tech talent through practical training, mentorship, and career connections.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Blog</h4>
+      <ul>
+        <li><a href="#" onclick="filterCat('devops',null)">DevOps</a></li>
+        <li><a href="#" onclick="filterCat('cloud',null)">Cloud</a></li>
+        <li><a href="#" onclick="filterCat('security',null)">Security</a></li>
+        <li><a href="#" onclick="filterCat('career',null)">Career Tips</a></li>
+        <li><a href="#" onclick="filterCat('data',null)">AI & Data</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>AngilsTech</h4>
+      <ul>
+        <li><a href="index.html">Main Site</a></li>
+        <li><a href="index.html#programs">Programs</a></li>
+        <li><a href="school-registration.html">Schools</a></li>
+        <li><a href="login.html">Student Portal</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="mailto:info@angilstech.com">info@angilstech.com</a></li>
+        <li><a href="tel:+254726302779">+254726302779</a></li>
+        <li><a href="#">P.O. Box 445, Nairobi</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 AngilsTech. All rights reserved.</p>
+    <div class="footer-socials">
+      <div class="social-btn" title="Twitter/X">𝕏</div>
+      <div class="social-btn" title="LinkedIn">in</div>
+      <div class="social-btn" title="YouTube">▶</div>
+      <div class="social-btn" title="GitHub">⌥</div>
+    </div>
+  </div>
+</footer>
+
+<!-- ── POST READER MODAL ──────────────────────────────────────── -->
+<div class="modal-backdrop" id="postModal" onclick="handleBackdropClick(event)">
+  <div class="modal" id="modalContent"></div>
+</div>
+
+<!-- TOASTS -->
+<div class="toast-wrap" id="toastWrap"></div>
+
+<!-- ══════════════════════════════════════════════════════════════
+     DATA & LOGIC
+═══════════════════════════════════════════════════════════════ -->
+<script>
+// ── POST DATA ─────────────────────────────────────────────────────
+const POSTS = [
+  {
+    id: 0, cat: 'devops', wide: true, emoji: '⚙️',
+    imgBg: 'linear-gradient(135deg,#1a3a8f,#0ea5e9)',
+    title: 'From Zero to CI/CD: Setting Up Your First GitHub Actions Pipeline',
+    excerpt: 'Step-by-step guide to automating your builds, tests, and deployments with GitHub Actions — no prior CI/CD experience needed.',
+    author: 'Turtius Kabugi', authorInitials: 'TK', authorColor: 'linear-gradient(135deg,#2563eb,#0ea5e9)',
+    date: 'Jul 28, 2026', readTime: 12, views: 4800, tags: ['CI/CD','GitHub Actions','DevOps'],
+    content: `
+      <p>Continuous Integration and Continuous Deployment (CI/CD) is one of the most in-demand skills for DevOps engineers in Kenya right now. Companies like Safaricom, Equity Bank, and countless startups are actively hiring engineers who can set up and manage automated pipelines.</p>
+      <p>In this guide, we'll build a complete CI/CD pipeline from scratch using GitHub Actions — completely free — that automatically tests and deploys your code every time you push to main.</p>
+      <h3>What you'll build</h3>
+      <ul>
+        <li>A GitHub Actions workflow that runs on every push</li>
+        <li>Automated unit tests with Python/pytest</li>
+        <li>Docker image build and push to Docker Hub</li>
+        <li>Automatic deployment to a server via SSH</li>
+      </ul>
+      <h3>Step 1: Create your workflow file</h3>
+      <p>Create the directory <code>.github/workflows/</code> in your repo and add a file called <code>deploy.yml</code>:</p>
+      <pre><code>name: Build and Deploy
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run tests
+        run: |
+          pip install -r requirements.txt
+          pytest tests/
+
+  deploy:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy to server
+        uses: appleboy/ssh-action@v1
+        with:
+          host: \${{ secrets.SERVER_HOST }}
+          username: \${{ secrets.SERVER_USER }}
+          key: \${{ secrets.SSH_KEY }}
+          script: |
+            cd /app && git pull && docker compose up -d --build</code></pre>
+      <h3>Step 2: Add your secrets</h3>
+      <p>In your GitHub repo, go to Settings → Secrets and Variables → Actions. Add <code>SERVER_HOST</code>, <code>SERVER_USER</code>, and <code>SSH_KEY</code> with your actual server details.</p>
+      <h3>Why this matters for your career</h3>
+      <p>Interviewers at Kenyan tech companies will almost always ask about CI/CD. Having a live pipeline on your GitHub profile is proof you can do it, not just talk about it. Set one up on a side project today and link it in your CV.</p>
+    `
+  },
+  {
+    id: 1, cat: 'cloud', emoji: '☁️',
+    imgBg: 'linear-gradient(135deg,#8b5cf6,#0ea5e9)',
+    title: 'AWS vs GCP vs Azure: Which Cloud Should You Learn First in 2026?',
+    excerpt: 'An honest, experience-based comparison of the three major clouds — specifically for Kenyan engineers starting their cloud journey.',
+    author: 'Elvis Aden', authorInitials: 'EA', authorColor: 'linear-gradient(135deg,#8b5cf6,#0ea5e9)',
+    date: 'Jul 22, 2026', readTime: 8, views: 3900, tags: ['AWS','GCP','Azure','Cloud'],
+    content: `
+      <p>When you're starting your cloud journey, the choice of which platform to learn first can feel overwhelming. AWS, GCP, and Azure all have certifications, free tiers, and millions of online resources. So which one actually gives you the best shot at a job in Kenya?</p>
+      <h3>The Kenyan market reality</h3>
+      <p>Based on job postings on BrighterMonday, LinkedIn Kenya, and our own employer network at AngilsTech, here's what we see as of mid-2026:</p>
+      <ul>
+        <li><strong>AWS</strong> leads with roughly 55% of cloud job mentions</li>
+        <li><strong>Azure</strong> is strong in banking and government (Equity, KCB, and several parastatals are Microsoft shops)</li>
+        <li><strong>GCP</strong> is growing fast, especially in startups and data roles</li>
+      </ul>
+      <h3>Our recommendation</h3>
+      <p>Start with <strong>AWS</strong>. Get your AWS Cloud Practitioner first (it's achievable in 4–6 weeks), then AWS Solutions Architect Associate. These two certs will get you shortlisted for 80% of cloud roles. Once you have one cloud down, the second and third are much easier to pick up.</p>
+      <h3>Free resources to get started</h3>
+      <ul>
+        <li>AWS Free Tier — 12 months of free services to practise on</li>
+        <li>AWS Skill Builder — official free training</li>
+        <li>AngilsTech Cloud Track — our 10-week structured programme with Kenyan instructors</li>
+      </ul>
+    `
+  },
+  {
+    id: 2, cat: 'security', emoji: '🔐',
+    imgBg: 'linear-gradient(135deg,#ef4444,#f97316)',
+    title: 'Docker Security: 10 Misconfigurations That Will Get You Hacked',
+    excerpt: 'The most common Docker security mistakes we see in student and production deployments — and exactly how to fix every one of them.',
+    author: 'Sheddy Mboya', authorInitials: 'SM', authorColor: 'linear-gradient(135deg,#10b981,#0ea5e9)',
+    date: 'Jul 15, 2026', readTime: 10, views: 3200, tags: ['Docker','Security','DevSecOps'],
+    content: `
+      <p>Docker is the first tool most DevOps students learn, and also the first tool most people misconfigure in ways that create serious security vulnerabilities. Here are the 10 mistakes we see most often.</p>
+      <h3>1. Running containers as root</h3>
+      <p>By default, Docker containers run as root inside the container. If an attacker escapes the container, they have root on your host. Always add a non-root user in your Dockerfile:</p>
+      <pre><code>RUN addgroup --system appgroup && adduser --system appuser --ingroup appgroup
+USER appuser</code></pre>
+      <h3>2. Using the :latest tag in production</h3>
+      <p>The <code>latest</code> tag is a floating reference. Pin your image versions so you know exactly what's running: <code>nginx:1.25.3</code> not <code>nginx:latest</code>.</p>
+      <h3>3. Storing secrets in environment variables</h3>
+      <p>Anyone who can run <code>docker inspect</code> can see your environment variables in plain text. Use Docker secrets or a secrets manager like AWS Secrets Manager instead.</p>
+      <h3>4. Not scanning images for vulnerabilities</h3>
+      <p>Add image scanning to your CI pipeline. <code>docker scout cves &lt;image&gt;</code> or tools like Trivy catch known CVEs before they hit production. This is increasingly a requirement in Kenyan banking and fintech contracts.</p>
+    `
+  },
+  {
+    id: 3, cat: 'career', emoji: '💼',
+    imgBg: 'linear-gradient(135deg,#f59e0b,#f97316)',
+    title: 'DevOps Salaries in Kenya 2026: What You Should Actually Be Earning',
+    excerpt: 'Real salary data gathered from our employer network, job postings, and alumni — broken down by experience level and company type.',
+    author: 'Vivian Awach', authorInitials: 'VA', authorColor: 'linear-gradient(135deg,#f59e0b,#f97316)',
+    date: 'Jul 10, 2026', readTime: 6, views: 6100, tags: ['Salary','Career','Kenya'],
+    content: `
+      <p>Salary information is notoriously hard to come by in Kenya's tech industry. Companies don't advertise ranges, candidates don't share offers, and online data is often wildly inaccurate. At AngilsTech, we've collected real compensation data through our job placement programme to give you an honest picture.</p>
+      <h3>DevOps Engineer salaries by level (2026)</h3>
+      <ul>
+        <li><strong>Entry level (0–2 years):</strong> KES 80,000 – 140,000/month</li>
+        <li><strong>Mid-level (2–5 years):</strong> KES 150,000 – 280,000/month</li>
+        <li><strong>Senior (5+ years):</strong> KES 300,000 – 550,000/month</li>
+        <li><strong>Remote for international companies:</strong> USD 2,500 – 6,000/month</li>
+      </ul>
+      <h3>Which certifications increase your salary the most?</h3>
+      <p>Based on our data, the AWS Solutions Architect Associate adds an average of 20–35% to your negotiating power at Kenyan companies. The Certified Kubernetes Administrator (CKA) is the single most impactful cert for senior roles. For remote work, any cloud cert paired with strong GitHub portfolio beats a degree almost every time.</p>
+      <h3>How to negotiate</h3>
+      <p>The biggest mistake junior engineers make is accepting the first offer. Always counter. Kenyan employers, especially in tech, expect negotiation and typically have 15–25% room above the initial offer. Know your market rate before the conversation.</p>
+    `
+  },
+  {
+    id: 4, cat: 'linux', emoji: '🐧',
+    imgBg: 'linear-gradient(135deg,#0d1b2e,#1a3a8f)',
+    title: 'The Linux Commands Every DevOps Engineer Must Know by Heart',
+    excerpt: 'Not a beginner list. These are the specific commands that appear in real production troubleshooting — with real examples from incident response.',
+    author: 'Sheddy Mboya', authorInitials: 'SM', authorColor: 'linear-gradient(135deg,#10b981,#0ea5e9)',
+    date: 'Jul 3, 2026', readTime: 9, views: 2800, tags: ['Linux','Bash','SRE'],
+    content: `
+      <p>You can find "top 10 Linux commands" lists everywhere. This isn't that. These are the specific commands that come up in real production incidents — the ones you need to be able to type without thinking when the server is down at 2am.</p>
+      <h3>Process and resource investigation</h3>
+      <pre><code># Find what's eating CPU/memory
+top -bn1 | head -20
+ps aux --sort=-%cpu | head -10
+
+# See open file handles (crucial for "too many open files" errors)
+lsof -p &lt;PID&gt; | wc -l
+lsof -u &lt;username&gt; | grep -c ""
+
+# Check system load history
+sar -u 1 5</code></pre>
+      <h3>Network troubleshooting</h3>
+      <pre><code># What's listening on which ports
+ss -tlnp
+netstat -tulnp   # older systems
+
+# Trace a connection problem
+traceroute api.example.com
+curl -v --max-time 5 https://api.example.com/health
+
+# Check firewall rules
+iptables -L -n -v</code></pre>
+      <h3>Log investigation</h3>
+      <pre><code># Follow logs in real time with filtering
+journalctl -fu nginx --since "10 minutes ago"
+
+# Find the last 100 errors in a log
+grep -i "error\|fail\|crit" /var/log/syslog | tail -100
+
+# Search across multiple log files
+grep -r "OutOfMemory" /var/log/</code></pre>
+    `
+  },
+  {
+    id: 5, cat: 'data', emoji: '🤖',
+    imgBg: 'linear-gradient(135deg,#10b981,#0ea5e9)',
+    title: 'Building Your First ML Pipeline with Python and AWS SageMaker',
+    excerpt: 'A practical introduction to machine learning in production — from data prep to model training to a live REST API endpoint.',
+    author: 'Elvis Aden', authorInitials: 'EA', authorColor: 'linear-gradient(135deg,#8b5cf6,#0ea5e9)',
+    date: 'Jun 28, 2026', readTime: 14, views: 2100, tags: ['AI','SageMaker','Python','AWS'],
+    content: `
+      <p>Machine learning is no longer just for data scientists. As a DevOps or Cloud engineer, you'll increasingly be asked to deploy, monitor, and scale ML models. This guide walks you through a complete ML pipeline from raw data to a live API — using AWS SageMaker's free tier.</p>
+      <h3>Architecture overview</h3>
+      <ul>
+        <li>Data storage: S3 bucket</li>
+        <li>Training: SageMaker Training Job (SKLearn container)</li>
+        <li>Model registry: SageMaker Model Registry</li>
+        <li>Serving: SageMaker Endpoint → API Gateway → Lambda</li>
+      </ul>
+      <h3>Step 1: Prepare your data</h3>
+      <pre><code>import boto3, pandas as pd
+
+s3 = boto3.client('s3')
+df = pd.read_csv('data.csv')
+
+# Split train/test
+train = df.sample(frac=0.8, random_state=42)
+test  = df.drop(train.index)
+
+# Upload to S3
+train.to_csv('/tmp/train.csv', index=False)
+s3.upload_file('/tmp/train.csv', 'my-bucket', 'data/train.csv')</code></pre>
+      <p>The rest of the pipeline — training, evaluation, and deployment — follows the same pattern. By the end of this guide you'll have a REST endpoint you can call from any application, which is exactly what real ML deployments look like in production.</p>
+    `
+  },
+  {
+    id: 6, cat: 'devops', emoji: '🔄',
+    imgBg: 'linear-gradient(135deg,#2563eb,#0ea5e9)',
+    title: 'Kubernetes Secrets: Managing Sensitive Data the Right Way',
+    excerpt: 'Why Kubernetes Secrets alone are not enough, and a practical guide to integrating HashiCorp Vault or AWS Secrets Manager.',
+    author: 'Turtius Kabugi', authorInitials: 'TK', authorColor: 'linear-gradient(135deg,#2563eb,#0ea5e9)',
+    date: 'Jun 20, 2026', readTime: 11, views: 2600, tags: ['Kubernetes','Security','Secrets'],
+    content: `
+      <p>Kubernetes Secrets are base64-encoded by default — which means they are NOT encrypted. Anyone with kubectl access can decode them in seconds. Here's how to actually manage secrets securely in a Kubernetes cluster.</p>
+      <h3>Option 1: Encrypt Secrets at rest</h3>
+      <p>Enable encryption at rest in your Kubernetes API server configuration. This is the minimum baseline you should have.</p>
+      <h3>Option 2: Use External Secrets Operator + AWS Secrets Manager</h3>
+      <pre><code>apiVersion: external-secrets.io/v1beta1
+kind: ExternalSecret
+metadata:
+  name: db-credentials
+spec:
+  refreshInterval: 1h
+  secretStoreRef:
+    name: aws-secrets-manager
+    kind: ClusterSecretStore
+  target:
+    name: db-secret
+  data:
+    - secretKey: DB_PASSWORD
+      remoteRef:
+        key: prod/db/credentials
+        property: password</code></pre>
+      <p>This pattern means your actual secret values never live in your Git repo or your Kubernetes cluster — they live in AWS Secrets Manager and are injected at runtime. This is the production standard in 2026.</p>
+    `
+  },
+  {
+    id: 7, cat: 'career', emoji: '🚀',
+    imgBg: 'linear-gradient(135deg,#f97316,#f59e0b)',
+    title: 'How I Got My First Remote DevOps Job from Nairobi (My Exact Strategy)',
+    excerpt: 'A step-by-step account of the 4-month job search that landed me a USD 3,800/month remote role — tools, platforms, and what actually worked.',
+    author: 'Vivian Awach', authorInitials: 'VA', authorColor: 'linear-gradient(135deg,#f59e0b,#f97316)',
+    date: 'Jun 14, 2026', readTime: 7, views: 5400, tags: ['Remote','Career','Job Search'],
+    content: `
+      <p>Eight months ago I was completing my AngilsTech DevOps bootcamp with no professional experience and a lot of anxiety about the job market. Four months later I had signed an offer for a remote SRE role with a European SaaS company paying USD 3,800/month. Here's exactly what I did.</p>
+      <h3>Month 1: Build the right portfolio</h3>
+      <p>I didn't apply for a single job. I spent the whole month building three projects on GitHub that were actually impressive: a full Kubernetes deployment with monitoring, a CI/CD pipeline with automated rollbacks, and a Terraform module for a multi-region AWS setup. Each project had a proper README, architecture diagram, and a blog post (like this one) explaining the decisions I made.</p>
+      <h3>Month 2: Get visible on LinkedIn</h3>
+      <p>I posted every week. Short posts about what I learned, longer posts about problems I solved. My "Why I moved from containers to K8s" post got 800 impressions. Three recruiters DM'd me off that post alone.</p>
+      <h3>Month 3: Apply strategically, not broadly</h3>
+      <p>I applied to exactly 40 companies. Not 400. I researched each one, customised every application, and only applied to companies that explicitly said they hired remotely from Africa or had a track record of doing so. My response rate was 32%, which is much higher than the typical spray-and-pray approach.</p>
+      <h3>Month 4: Nail the technical interviews</h3>
+      <p>The three technical rounds I faced were: a take-home infrastructure task (build a Terraform + Kubernetes setup), a live troubleshooting session (debug a broken Dockerfile), and a system design interview. AngilsTech's mock interview sessions prepared me for all three.</p>
+    `
+  },
+  {
+    id: 8, cat: 'cloud', emoji: '🏗️',
+    imgBg: 'linear-gradient(135deg,#6366f1,#8b5cf6)',
+    title: 'Terraform Best Practices: Structuring Real Production Infrastructure',
+    excerpt: 'Move beyond the basic tutorials. This is how we structure Terraform at AngilsTech for infrastructure that is maintainable at scale.',
+    author: 'Turtius KaBUGI', authorInitials: 'TK', authorColor: 'linear-gradient(135deg,#2563eb,#0ea5e9)',
+    date: 'Jun 7, 2026', readTime: 13, views: 2900, tags: ['Terraform','IaC','AWS'],
+    content: `
+      <p>The Terraform tutorials you find online teach you how to write resources. What they don't teach you is how to structure a repository that 5 engineers can work on simultaneously without constantly breaking each other's work. This is what we use at AngilsTech.</p>
+      <h3>Recommended directory structure</h3>
+      <pre><code>infrastructure/
+├── modules/           # Reusable, versioned modules
+│   ├── networking/
+│   ├── compute/
+│   └── database/
+├── environments/
+│   ├── dev/
+│   ├── staging/
+│   └── production/
+└── .terraform-version # Pin your Terraform version</code></pre>
+      <h3>State management</h3>
+      <p>Always use remote state. Never commit <code>terraform.tfstate</code> to Git — it contains sensitive data in plain text. Use S3 + DynamoDB for locking on AWS, or Terraform Cloud's free tier.</p>
+    `
+  },
+  {
+    id: 9, cat: 'security', emoji: '🛡️',
+    imgBg: 'linear-gradient(135deg,#dc2626,#b91c1c)',
+    title: 'Setting Up a Free Home Lab for Cybersecurity Practice in Kenya',
+    excerpt: 'You don\'t need expensive hardware. Here\'s how to build a full security practice environment using free tools and a budget laptop.',
+    author: 'Sheddy Mboya', authorInitials: 'SM', authorColor: 'linear-gradient(135deg,#10b981,#0ea5e9)',
+    date: 'May 30, 2026', readTime: 8, views: 1900, tags: ['Security','Lab','Beginner'],
+    content: `<p>Security skills require hands-on practice — reading about penetration testing or network analysis isn't enough. The good news is you can build a fully functional security lab on almost any laptop for free. Here's how.</p><h3>What you'll need</h3><ul><li>A laptop with at least 8GB RAM and 100GB free disk space</li><li>VirtualBox or VMware Workstation Player (both free)</li><li>Kali Linux ISO (free)</li><li>A few vulnerable-by-design VMs from VulnHub (free)</li></ul><h3>Your first lab exercise</h3><p>Download the "Mr. Robot" VM from VulnHub, spin it up alongside your Kali instance, and try to find all three flags. This single exercise will teach you network scanning, web exploitation, and privilege escalation — the three pillars of penetration testing.</p>`
+  },
+  {
+    id: 10, cat: 'devops', emoji: '📊',
+    imgBg: 'linear-gradient(135deg,#1d4ed8,#3b82f6)',
+    title: 'Monitoring Your Applications with Prometheus and Grafana',
+    excerpt: 'A complete walkthrough: deploy Prometheus and Grafana with Docker Compose, instrument your app, and build a dashboard from scratch.',
+    author: 'Turtius Kabugi', authorInitials: 'TK', authorColor: 'linear-gradient(135deg,#2563eb,#0ea5e9)',
+    date: 'May 22, 2026', readTime: 11, views: 2300, tags: ['Monitoring','Prometheus','Grafana'],
+    content: `<p>You can't manage what you can't measure. Prometheus and Grafana are the standard open-source monitoring stack used across the industry — from Kenyan startups to global enterprises. This guide gets you from zero to a live dashboard in under an hour.</p><h3>docker-compose.yml</h3><pre><code>services:
+  prometheus:
+    image: prom/prometheus:v2.48.0
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml
+    ports:
+      - "9090:9090"
+
+  grafana:
+    image: grafana/grafana:10.2.0
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin123</code></pre><p>Once running, open Grafana at localhost:3000, add Prometheus as a data source, and import dashboard ID 1860 from Grafana.com — you'll have a full Node Exporter dashboard in 2 minutes.</p>`
+  },
+  {
+    id: 11, cat: 'career', emoji: '🎯',
+    imgBg: 'linear-gradient(135deg,#d97706,#f59e0b)',
+    title: 'How to Build a DevOps Portfolio That Gets You Hired in 2026',
+    excerpt: 'What hiring managers at Kenyan and international tech companies actually look for — and how to build it in 60 days.',
+    author: 'Vivian Awach', authorInitials: 'VA', authorColor: 'linear-gradient(135deg,#f59e0b,#f97316)',
+    date: 'May 15, 2026', readTime: 9, views: 4200, tags: ['Portfolio','Career','GitHub'],
+    content: `<p>The most common feedback we hear from hiring managers in our employer network is this: "The candidate knows the concepts but has nothing to show." A portfolio solves this completely. Here's what to build.</p><h3>The three-project rule</h3><p>You only need three projects in your portfolio, but each one must demonstrate a complete skill, not just a tutorial step. Each project should have: a real problem it solves, an architecture diagram, a working demo or deployment, and a write-up of the decisions you made and why.</p><h3>Project ideas that actually impress</h3><ul><li>A fully automated deployment pipeline for a web app (CI/CD + Docker + Cloud)</li><li>A Kubernetes cluster with monitoring, auto-scaling, and alerting set up</li><li>A Terraform module that provisions a complete cloud environment</li></ul><p>Put these on GitHub with proper READMEs. Then write about them — on LinkedIn, on Medium, or here on the AngilsTech blog. The combination of code + writing is what separates candidates in 2026.</p>`
+  },
+  {
+    id: 12, cat: 'cloud', emoji: '💡',
+    imgBg: 'linear-gradient(135deg,#7c3aed,#6366f1)',
+    title: 'AWS Cost Optimisation: How to Cut Your Cloud Bill by 40%',
+    excerpt: 'Real techniques we use with clients — right-sizing, Reserved Instances, Spot Instances, and the tools that find waste automatically.',
+    author: 'Elvis Aden', authorInitials: 'EA', authorColor: 'linear-gradient(135deg,#8b5cf6,#0ea5e9)',
+    date: 'May 8, 2026', readTime: 7, views: 3100, tags: ['AWS','Cost','Cloud'],
+    content: `<p>Cloud costs are one of the biggest concerns for Kenyan startups adopting AWS or GCP. We've worked with several companies to reduce their bills by 30–50% without sacrificing performance. Here are the techniques that work.</p><h3>Right-sizing</h3><p>Most companies over-provision. Use AWS Cost Explorer's rightsizing recommendations or the open-source tool Infracost to find instances that are consistently under 20% CPU utilisation. Downsizing these can cut 20–30% of your EC2 costs immediately.</p><h3>Reserved Instances and Savings Plans</h3><p>If you have predictable baseline load, Reserved Instances offer up to 72% discount over On-Demand. The 1-year no-upfront option is the sweet spot for most Kenyan companies that can't commit large capital upfront.</p><h3>Spot Instances for non-critical workloads</h3><p>CI/CD runners, batch processing, and development environments are perfect candidates for Spot Instances — up to 90% cheaper than On-Demand. Use Spot with auto-fallback to On-Demand to handle interruptions gracefully.</p>`
+  },
+  {
+    id: 13, cat: 'data', emoji: '📈',
+    imgBg: 'linear-gradient(135deg,#059669,#10b981)',
+    title: 'Introduction to MLOps: Deploying Machine Learning Models at Scale',
+    excerpt: 'The gap between a working ML model and a production-ready ML system is enormous. MLOps bridges it — here\'s where to start.',
+    author: 'Elvis Aden', authorInitials: 'EA', authorColor: 'linear-gradient(135deg,#8b5cf6,#0ea5e9)',
+    date: 'Apr 30, 2026', readTime: 10, views: 1700, tags: ['MLOps','AI','Python'],
+    content: `<p>Data scientists build models. MLOps engineers get those models running reliably in production at scale. As AI adoption grows in Kenya's financial services, telecom, and agriculture sectors, MLOps skills are becoming genuinely valuable.</p><h3>The MLOps lifecycle</h3><ul><li><strong>Data versioning:</strong> DVC (Data Version Control) — tracks datasets like Git tracks code</li><li><strong>Experiment tracking:</strong> MLflow — logs parameters, metrics, and artefacts for every training run</li><li><strong>Model serving:</strong> FastAPI + Docker — wrap your model in an API endpoint</li><li><strong>Monitoring:</strong> Evidently AI — detect data drift and model degradation in production</li></ul><p>You don't need all of these from day one. Start with MLflow for experiment tracking and a FastAPI endpoint for serving — that alone puts you ahead of 80% of candidates in the MLOps space.</p>`
+  },
+  {
+    id: 14, cat: 'devops', emoji: '🏄',
+    imgBg: 'linear-gradient(135deg,#0369a1,#0ea5e9)',
+    title: 'GitOps with ArgoCD: Declarative Deployment for Kubernetes',
+    excerpt: 'How GitOps works, why it eliminates an entire class of deployment errors, and a complete ArgoCD setup from scratch.',
+    author: 'Turtius Kabugi', authorInitials: 'TK', authorColor: 'linear-gradient(135deg,#2563eb,#0ea5e9)',
+    date: 'Apr 22, 2026', readTime: 12, views: 2000, tags: ['GitOps','ArgoCD','Kubernetes'],
+    content: `<p>GitOps is the practice of using Git as the single source of truth for your infrastructure and application state. ArgoCD watches your Git repo and automatically syncs your Kubernetes cluster to match. The result: deployments become pull requests, rollbacks become git reverts, and your audit trail is your Git history.</p><h3>Install ArgoCD</h3><pre><code>kubectl create namespace argocd
+kubectl apply -n argocd \\
+  -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml</code></pre><h3>Create your first Application</h3><pre><code>apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: my-app
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/yourorg/k8s-config
+    targetRevision: main
+    path: apps/my-app
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: production
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true</code></pre><p>With <code>automated</code> sync enabled, ArgoCD will automatically apply any changes pushed to your Git repo. No more manual kubectl applies.</p>`
+  },
+  {
+    id: 15, cat: 'security', emoji: '🕵️',
+    imgBg: 'linear-gradient(135deg,#9f1239,#ef4444)',
+    title: 'Understanding OWASP Top 10: A DevOps Engineer\'s Guide to Web Security',
+    excerpt: 'The OWASP Top 10 from the perspective of the engineer building the infrastructure — with practical mitigations for each.',
+    author: 'Sheddy Mboya', authorInitials: 'SM', authorColor: 'linear-gradient(135deg,#10b981,#0ea5e9)',
+    date: 'Apr 15, 2026', readTime: 9, views: 2400, tags: ['OWASP','Security','Web'],
+    content: `<p>Security isn't just for security teams. As a DevOps engineer, the infrastructure decisions you make directly impact how vulnerable your application is to the OWASP Top 10. Here's how to think about each one from an infrastructure perspective.</p><h3>A01: Broken Access Control</h3><p>Your responsibility: ensure your K8s RBAC policies follow least privilege, your cloud IAM roles are scoped correctly, and your API Gateway enforces authentication on every route. An overly permissive IAM role is just as dangerous as a broken application access check.</p><h3>A05: Security Misconfiguration</h3><p>This is the most directly DevOps-relevant vulnerability. Run <code>kube-bench</code> against your clusters, use <code>aws-nuke</code> in non-production environments to find leftover resources, and implement Infrastructure as Code so every configuration is reviewed before it goes live.</p><h3>A09: Security Logging and Monitoring Failures</h3><p>If you don't have centralised logging with alerting on anomalous patterns, you won't know when you've been breached. AWS CloudTrail + CloudWatch Alerts, or ELK Stack for self-hosted, are the minimum standard.</p>`
+  },
+  {
+    id: 16, cat: 'devops', emoji: '⚡',
+    imgBg: 'linear-gradient(135deg,#1e40af,#2563eb)',
+    title: 'Bash Scripting for DevOps: Automate Everything You Repeat Twice',
+    excerpt: 'A practical collection of the bash patterns that save the most time in real DevOps work — not academic examples, real production scripts.',
+    author: 'Sheddy Mboya', authorInitials: 'SM', authorColor: 'linear-gradient(135deg,#10b981,#0ea5e9)',
+    date: 'Apr 8, 2026', readTime: 8, views: 3500, tags: ['Bash','Automation','Linux'],
+    content: `<p>If you do something manually more than twice, write a script. This is the DevOps principle that saves the most time in practice. Here are the bash patterns we reach for constantly.</p><h3>Safe script template</h3><pre><code>#!/usr/bin/env bash
+set -euo pipefail  # Exit on error, undefined vars, pipe failures
+IFS=$'\\n\\t'       # Safer word splitting
+
+# Trap errors for cleanup
+trap 'echo "Error on line $LINENO" >&2' ERR</code></pre><h3>Retry logic</h3><pre><code>retry() {
+  local -r -i max=$1; shift
+  local -i attempt=0
+  until "$@"; do
+    (( attempt++ ))
+    (( attempt >= max )) && return 1
+    echo "Attempt $attempt/$max failed. Retrying in 5s..." >&2
+    sleep 5
+  done
+}</code></pre><h3>Check if a service is healthy before proceeding</h3><pre><code>wait_for_service() {
+  local url=$1 timeout=\${2:-6}
+  echo "Waiting for $url..."
+  until curl -sf "$url/health" > /dev/null; do
+    (( timeout-- <= 0 )) && { echo "Timeout!"; return 1; }
+    sleep 1
+  done
+  echo "Service ready."
+}</code></pre>`
+  },
+  {
+    id: 17, cat: 'cloud', emoji: '🌐',
+    imgBg: 'linear-gradient(135deg,#4f46e5,#7c3aed)',
+    title: 'Serverless on AWS: When Lambda is the Right Tool (and When It\'s Not)',
+    excerpt: 'Lambda is powerful but misunderstood. An honest look at where serverless shines and where it creates more problems than it solves.',
+    author: 'Elvis Aden', authorInitials: 'EA', authorColor: 'linear-gradient(135deg,#8b5cf6,#0ea5e9)',
+    date: 'Apr 1, 2026', readTime: 7, views: 2200, tags: ['Lambda','Serverless','AWS'],
+    content: `<p>Lambda and serverless architecture are often presented as the solution to everything. They're not. Here's an honest breakdown of when to use Lambda and when to stick with containers or traditional EC2.</p><h3>Lambda excels at:</h3><ul><li>Event-driven processing (S3 uploads, DynamoDB streams, SQS messages)</li><li>API backends with unpredictable, spiky traffic</li><li>Scheduled tasks (cron jobs) that run infrequently</li><li>Webhook handlers and lightweight data transformation</li></ul><h3>Lambda struggles with:</h3><ul><li>Long-running processes (15-minute max execution time)</li><li>Applications that hold state or connections (databases hate cold starts)</li><li>High-volume, consistent workloads (EC2 or containers are cheaper)</li><li>Anything requiring large dependencies or binary executables</li></ul><h3>The cold start problem</h3><p>Lambda cold starts can add 500ms–3s of latency for the first request after a function hasn't been called recently. For user-facing APIs, this is often unacceptable. Use Provisioned Concurrency for latency-sensitive endpoints — but budget accordingly, it's not free.</p>`
+  }
+];
+
+// ── STATE ─────────────────────────────────────────────────────────
+let currentCat  = 'all';
+let currentSort = 'newest';
+let searchQuery = '';
+let visibleCount= 8;
+
+// ── RENDER ────────────────────────────────────────────────────────
+function getFiltered() {
+  let list = [...POSTS];
+  if (currentCat !== 'all') list = list.filter(p => p.cat === currentCat);
+  if (searchQuery) {
+    const q = searchQuery.toLowerCase();
+    list = list.filter(p =>
+      p.title.toLowerCase().includes(q) ||
+      p.excerpt.toLowerCase().includes(q) ||
+      p.tags.some(t => t.toLowerCase().includes(q))
+    );
+  }
+  if (currentSort === 'popular') list.sort((a,b) => b.views - a.views);
+  else if (currentSort === 'read')  list.sort((a,b) => a.readTime - b.readTime);
+  return list;
+}
+
+function renderPosts() {
+  const filtered = getFiltered();
+  const slice    = filtered.slice(0, visibleCount);
+  const grid     = document.getElementById('postsGrid');
+
+  if (!slice.length) {
+    grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:64px 0;color:var(--muted)">
+      <div style="font-size:3rem;margin-bottom:14px">🔍</div>
+      <div style="font-size:.95rem">No articles found. Try a different search or category.</div>
+    </div>`;
+    document.getElementById('loadMoreWrap').style.display = 'none';
+    return;
+  }
+
+  const catClass  = p => `cat-${p.cat}`;
+  const stripeClass = p => `stripe-${p.cat}`;
+  const avatarColors = {
+    'JK':'linear-gradient(135deg,#2563eb,#0ea5e9)',
+    'FA':'linear-gradient(135deg,#8b5cf6,#0ea5e9)',
+    'PM':'linear-gradient(135deg,#10b981,#0ea5e9)',
+    'AW':'linear-gradient(135deg,#f59e0b,#f97316)',
+  };
+
+  grid.innerHTML = slice.map(p => {
+    const wide  = p.wide && currentCat === 'all' && !searchQuery ? ' wide' : '';
+    const color = avatarColors[p.authorInitials] || 'var(--blue)';
+    return `
+      <article class="post-card${wide}" onclick="openPost(${p.id})" tabindex="0"
+        onkeydown="if(event.key==='Enter')openPost(${p.id})">
+        ${wide
+          ? `<div class="post-stripe ${stripeClass(p)}"></div>
+             <div class="post-img" style="background:${p.imgBg}">
+               <div class="post-img-pattern"></div>
+               <span style="position:relative;z-index:1">${p.emoji}</span>
+             </div>`
+          : `<div class="post-stripe ${stripeClass(p)}"></div>
+             <div class="post-img" style="background:${p.imgBg}">
+               <div class="post-img-pattern"></div>
+               <span style="position:relative;z-index:1">${p.emoji}</span>
+             </div>`
+        }
+        <div class="post-body">
+          <div class="post-cat ${catClass(p)}">${p.cat.toUpperCase()}</div>
+          <h3 class="post-title">${p.title}</h3>
+          <p class="post-excerpt">${p.excerpt}</p>
+          <div class="post-footer">
+            <div class="post-author">
+              <div class="author-avatar" style="background:${color}">${p.authorInitials}</div>
+              <div>
+                <div class="author-name">${p.author}</div>
+                <div class="author-date">${p.date}</div>
+              </div>
+            </div>
+            <div class="post-read">⏱ ${p.readTime} min</div>
+          </div>
+        </div>
+      </article>`;
+  }).join('');
+
+  const totalCount = filtered.length;
+  document.getElementById('loadMoreWrap').style.display = visibleCount >= totalCount ? 'none' : 'block';
+  document.getElementById('postsLabel').textContent =
+    currentCat === 'all' && !searchQuery
+      ? `All Articles (${totalCount})`
+      : searchQuery
+        ? `Search results for "${searchQuery}" (${totalCount})`
+        : `${currentCat.charAt(0).toUpperCase()+currentCat.slice(1)} (${totalCount})`;
+}
+
+function renderPopular() {
+  const top5 = [...POSTS].sort((a,b) => b.views - a.views).slice(0, 5);
+  document.getElementById('popularList').innerHTML = top5.map((p, i) => `
+    <div class="pop-item" onclick="openPost(${p.id})">
+      <div class="pop-num">${String(i+1).padStart(2,'0')}</div>
+      <div>
+        <div class="pop-title">${p.title}</div>
+        <div class="pop-meta">${p.readTime} min · ${(p.views/1000).toFixed(1)}k views</div>
+      </div>
+    </div>`).join('');
+}
+
+// ── FILTERS ───────────────────────────────────────────────────────
+function filterCat(cat, btn) {
+  currentCat   = cat;
+  visibleCount = 8;
+  document.querySelectorAll('.cat-tab').forEach(t => t.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderPosts();
+}
+
+function filterPosts() {
+  searchQuery  = document.getElementById('searchInput').value.trim();
+  visibleCount = 8;
+  renderPosts();
+}
+
+function sortPosts(val) {
+  currentSort  = val;
+  visibleCount = 8;
+  renderPosts();
+}
+
+function loadMore() {
+  visibleCount += 6;
+  renderPosts();
+}
+
+function searchTag(tag) {
+  document.getElementById('searchInput').value = tag;
+  searchQuery = tag;
+  currentCat  = 'all';
+  visibleCount= 8;
+  document.querySelectorAll('.cat-tab').forEach(t => t.classList.remove('active'));
+  document.querySelector('.cat-tab').classList.add('active');
+  renderPosts();
+  window.scrollTo({ top: document.querySelector('.cats-wrap').offsetTop - 70, behavior: 'smooth' });
+}
+
+// ── POST READER MODAL ─────────────────────────────────────────────
+function openPost(id) {
+  const p = POSTS.find(x => x.id === id);
+  if (!p) return;
+
+  const avatarColors = {
+    'JK':'linear-gradient(135deg,#2563eb,#0ea5e9)',
+    'FA':'linear-gradient(135deg,#8b5cf6,#0ea5e9)',
+    'PM':'linear-gradient(135deg,#10b981,#0ea5e9)',
+    'AW':'linear-gradient(135deg,#f59e0b,#f97316)',
+  };
+  const catColors = {
+    devops:'var(--accent)', cloud:'var(--purple)', security:'var(--red)',
+    career:'var(--gold)', data:'var(--green)', linux:'var(--blue)'
+  };
+  const color = avatarColors[p.authorInitials] || 'var(--blue)';
+
+  document.getElementById('modalContent').innerHTML = `
+    <div class="modal-hero" style="background:${p.imgBg};position:relative">
+      <div class="modal-hero-pattern"></div>
+      <span style="position:relative;z-index:1">${p.emoji}</span>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-header">
+      <div class="modal-cat" style="color:${catColors[p.cat]}">${p.cat.toUpperCase()} · ${p.readTime} MIN READ</div>
+      <h2 class="modal-title">${p.title}</h2>
+      <div class="modal-byline">
+        <div class="modal-byline-avatar" style="background:${color}">${p.authorInitials}</div>
+        <div>
+          <div class="modal-byline-name">${p.author}</div>
+          <div class="modal-byline-meta">${p.date} · ${p.views.toLocaleString()} views</div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-body">
+      ${p.content}
+      <div class="modal-tags">
+        ${p.tags.map(t => `<span class="tag" onclick="searchTag('${t}');closeModal()">${t}</span>`).join('')}
+      </div>
+    </div>`;
+
+  document.getElementById('postModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  document.title = `${p.title} – AngilsTech Blog`;
+}
+
+function closeModal() {
+  document.getElementById('postModal').classList.remove('open');
+  document.body.style.overflow = '';
+  document.title = 'AngilsTech Blog – DevOps, Cloud & Career Insights';
+}
+
+function handleBackdropClick(e) {
+  if (e.target === document.getElementById('postModal')) closeModal();
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+// ── NEWSLETTER ────────────────────────────────────────────────────
+function subscribeEmail(inputId) {
+  const input = document.getElementById(inputId);
+  const email = input.value.trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    toast('Please enter a valid email address.', 'info');
+    input.focus(); return;
+  }
+  // In production: POST /api/newsletter/subscribe
+  input.value = '';
+  if (inputId === 'nlEmail') {
+    document.getElementById('nlSuccess').style.display = 'block';
+    setTimeout(() => document.getElementById('nlSuccess').style.display = 'none', 5000);
+  }
+  toast('You\'re subscribed! Welcome to the AngilsTech community. 🎉', 'success');
+}
+
+// ── MOBILE NAV ────────────────────────────────────────────────────
+function toggleMobileNav() {
+  document.getElementById('mobileNav').classList.toggle('open');
+}
+
+// ── TOAST ─────────────────────────────────────────────────────────
+function toast(msg, type = 'info') {
+  const el = document.createElement('div');
+  el.className = `toast ${type}`;
+  el.textContent = msg;
+  document.getElementById('toastWrap').appendChild(el);
+  requestAnimationFrame(() => el.classList.add('show'));
+  setTimeout(() => { el.classList.remove('show'); setTimeout(() => el.remove(), 400); }, 4500);
+}
+
+// ── HERO FEATURED POST CLICK ──────────────────────────────────────
+// already handled by onclick="openPost(0)" on the element
+
+// ── BOOT ──────────────────────────────────────────────────────────
+renderPosts();
+renderPopular();
+document.getElementById('totalPostsCount').textContent = POSTS.length;
+</script>
+</body>
+</html>

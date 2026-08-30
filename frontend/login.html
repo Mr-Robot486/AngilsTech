@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AngilsTech – Sign In</title>
+  <link rel="icon" type="svg" href="vite.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy:   #0d1b2e;
+      --blue:   #1a3a8f;
+      --accent: #2563eb;
+      --teal:   #0ea5e9;
+      --gold:   #f59e0b;
+      --bg:     #f0f4ff;
+      --white:  #ffffff;
+      --border: #dde3f0;
+      --text:   #0d1b2e;
+      --muted:  #6b7280;
+      --error:  #ef4444;
+      --success:#10b981;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    /* LEFT PANEL */
+    .left-panel {
+      background: var(--navy);
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: flex-start;
+      padding: 60px 56px;
+      position: relative; overflow: hidden;
+    }
+    .left-panel::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 20% 50%, rgba(37,99,235,.35) 0%, transparent 60%),
+                  radial-gradient(ellipse at 80% 80%, rgba(14,165,233,.2) 0%, transparent 50%);
+      pointer-events: none;
+    }
+    .panel-logo { display: flex; align-items: center; gap: 12px; margin-bottom: 56px; position: relative; }
+    .panel-logo-icon {
+      width: 44px; height: 44px; background: var(--accent);
+      border-radius: 10px; display: flex; align-items: center; justify-content: center;
+    }
+    .panel-logo-icon svg { width: 24px; height: 24px; color: white; }
+    .panel-logo-text { font-family: 'Space Grotesk', sans-serif; font-size: 1.25rem; font-weight: 800; color: white; }
+    .panel-logo-sub { font-size: .7rem; color: rgba(255,255,255,.5); font-weight: 500; }
+
+    .panel-headline {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2rem, 3vw, 2.8rem);
+      font-weight: 800; color: white; line-height: 1.1;
+      margin-bottom: 20px; position: relative;
+    }
+    .panel-headline .hi { color: var(--teal); }
+    .panel-sub { color: rgba(255,255,255,.6); font-size: .95rem; line-height: 1.7; max-width: 340px; margin-bottom: 48px; position: relative; }
+
+    .panel-stats { display: flex; flex-direction: column; gap: 16px; position: relative; }
+    .stat-row { display: flex; align-items: center; gap: 14px; }
+    .stat-dot { width: 36px; height: 36px; border-radius: 8px; background: rgba(255,255,255,.08); display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+    .stat-info strong { display: block; font-family: 'Space Grotesk', sans-serif; font-size: .95rem; color: white; font-weight: 600; }
+    .stat-info span { font-size: .75rem; color: rgba(255,255,255,.45); }
+
+    .panel-decor {
+      position: absolute; bottom: -60px; right: -60px;
+      width: 300px; height: 300px; border-radius: 50%;
+      border: 1px solid rgba(255,255,255,.05);
+    }
+    .panel-decor::before {
+      content: ''; position: absolute; inset: 30px; border-radius: 50%;
+      border: 1px solid rgba(255,255,255,.05);
+    }
+
+    /* RIGHT PANEL */
+    .right-panel {
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: center;
+      padding: 48px 40px;
+    }
+    .form-card {
+      width: 100%; max-width: 420px;
+    }
+    .form-eyebrow {
+      font-size: .72rem; font-weight: 700; letter-spacing: .12em;
+      color: var(--accent); text-transform: uppercase; margin-bottom: 10px;
+    }
+    .form-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.9rem; font-weight: 800; color: var(--text); margin-bottom: 6px;
+    }
+    .form-sub { font-size: .88rem; color: var(--muted); margin-bottom: 36px; }
+    .form-sub a { color: var(--accent); text-decoration: none; font-weight: 600; }
+
+    .field { margin-bottom: 20px; }
+    .field label {
+      display: block; font-size: .75rem; font-weight: 700;
+      letter-spacing: .08em; text-transform: uppercase; color: var(--text);
+      margin-bottom: 8px;
+    }
+    .input-wrap { position: relative; }
+    .input-icon {
+      position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+      color: var(--muted); pointer-events: none;
+    }
+    .input-icon svg { width: 16px; height: 16px; }
+    .field input {
+      width: 100%; padding: 13px 14px 13px 42px;
+      border: 1.5px solid var(--border); border-radius: 8px;
+      font-family: 'Inter', sans-serif; font-size: .9rem; color: var(--text);
+      background: var(--white); outline: none;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .field input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(37,99,235,.1); }
+    .field input.error { border-color: var(--error); }
+    .field-error { font-size: .75rem; color: var(--error); margin-top: 5px; display: none; }
+    .field-error.show { display: block; }
+
+    .field-row-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .field-row-top label { margin-bottom: 0; }
+    .forgot-link { font-size: .78rem; color: var(--accent); text-decoration: none; font-weight: 600; }
+
+    .pw-toggle {
+      position: absolute; right: 14px; top: 50%; transform: translateY(-50%);
+      background: none; border: none; cursor: pointer; color: var(--muted);
+      padding: 0; display: flex;
+    }
+    .pw-toggle svg { width: 16px; height: 16px; }
+
+    .server-error {
+      background: #fef2f2; border: 1px solid #fca5a5; border-radius: 8px;
+      padding: 12px 14px; font-size: .83rem; color: var(--error);
+      margin-bottom: 20px; display: none; align-items: center; gap: 8px;
+    }
+    .server-error.show { display: flex; }
+
+    .btn-submit {
+      width: 100%; padding: 14px; border-radius: 8px;
+      background: var(--blue); color: white; border: none; cursor: pointer;
+      font-family: 'Space Grotesk', sans-serif; font-size: .95rem; font-weight: 700;
+      letter-spacing: .04em; transition: background .2s, transform .15s;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .btn-submit:hover:not(:disabled) { background: var(--accent); transform: translateY(-1px); }
+    .btn-submit:disabled { opacity: .65; cursor: not-allowed; }
+    .btn-submit .spinner {
+      width: 16px; height: 16px; border: 2px solid rgba(255,255,255,.4);
+      border-top-color: white; border-radius: 50%; animation: spin .6s linear infinite;
+      display: none;
+    }
+    .btn-submit.loading .spinner { display: block; }
+    .btn-submit.loading .btn-text { opacity: .7; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .divider { display: flex; align-items: center; gap: 12px; margin: 24px 0; }
+    .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+    .divider span { font-size: .75rem; color: var(--muted); white-space: nowrap; }
+
+    .register-link { text-align: center; font-size: .88rem; color: var(--muted); }
+    .register-link a { color: var(--accent); font-weight: 700; text-decoration: none; }
+
+    @media (max-width: 768px) {
+      body { grid-template-columns: 1fr; }
+      .left-panel { display: flex; }
+      .right-panel { padding: 40px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LEFT PANEL -->
+  <div class="left-panel">
+    <div class="panel-logo">
+      <div class="panel-logo-icon">
+        <img src="logo2.png" width="100%" height="100%">
+      </div>
+      <div>
+        <div class="panel-logo-text">angilsTech</div>
+        <div class="panel-logo-sub">DevOps · Cloud · Job Outsourcing</div>
+      </div>
+    </div>
+    <h1 class="panel-headline">Welcome<br/><span class="hi">back.</span></h1>
+    <p class="panel-sub">Sign in to track your learning progress, access your resources, and connect with opportunities.</p>
+    <div class="panel-stats">
+      <div class="stat-row">
+        <div class="stat-dot">🎯</div>
+        <div class="stat-info"><strong>Track your progress</strong><span>See completed lessons and milestones</span></div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-dot">📜</div>
+        <div class="stat-info"><strong>Your certificates</strong><span>Download and share your achievements</span></div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-dot">💼</div>
+        <div class="stat-info"><strong>Job connections</strong><span>Applied positions and recruiter messages</span></div>
+      </div>
+    </div>
+    <div class="panel-decor"></div>
+  </div>
+
+  <!-- RIGHT PANEL -->
+  <div class="right-panel">
+    <div class="form-card">
+      <div class="form-eyebrow">Member Portal</div>
+      <h2 class="form-title">Sign in</h2>
+      <p class="form-sub">New here? <a href="register.html">Create your account</a></p>
+
+      <div class="server-error" id="serverError">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <span id="serverErrorMsg">Invalid email or password.</span>
+      </div>
+
+      <div class="field">
+        <label for="email">Email Address</label>
+        <div class="input-wrap">
+          <div class="input-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <input type="email" id="email" placeholder="you@example.com" autocomplete="email"/>
+        </div>
+        <div class="field-error" id="emailErr">Enter a valid email address.</div>
+      </div>
+
+      <div class="field">
+        <div class="field-row-top">
+          <label for="password">Password</label>
+          <a href="#" class="forgot-link">Forgot password?</a>
+        </div>
+        <div class="input-wrap">
+          <div class="input-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </div>
+          <input type="password" id="password" placeholder="Your password" autocomplete="current-password"/>
+          <button class="pw-toggle" type="button" onclick="togglePw()" aria-label="Toggle password">
+            <svg id="eyeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+        <div class="field-error" id="pwErr">Password is required.</div>
+      </div>
+
+      <button class="btn-submit" id="loginBtn" onclick="handleLogin()">
+        <div class="spinner"></div>
+        <span class="btn-text">Sign In →</span>
+      </button>
+
+      <div class="divider"><span>Don't have an account?</span></div>
+      <p class="register-link"><a href="register.html">Create your AngilsTech account</a></p>
+    </div>
+  </div>
+
+<script src="auth-shared.js"></script>
+<script>
+  function togglePw() {
+    const pw = document.getElementById('password');
+    pw.type = pw.type === 'password' ? 'text' : 'password';
+  }
+
+  async function handleLogin() {
+    const email    = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value;
+    const btn      = document.getElementById('loginBtn');
+    const serverErr= document.getElementById('serverError');
+    let valid = true;
+
+    document.getElementById('emailErr').classList.remove('show');
+    document.getElementById('pwErr').classList.remove('show');
+    document.getElementById('email').classList.remove('error');
+    document.getElementById('password').classList.remove('error');
+    serverErr.classList.remove('show');
+
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      document.getElementById('emailErr').classList.add('show');
+      document.getElementById('email').classList.add('error');
+      valid = false;
+    }
+    if (!password) {
+      document.getElementById('pwErr').classList.add('show');
+      document.getElementById('password').classList.add('error');
+      valid = false;
+    }
+    if (!valid) return;
+
+    btn.disabled = true;
+    btn.classList.add('loading');
+
+    // Small delay so the loading state is visible, then hit the shared
+    // localStorage "backend" instead of a real server.
+    setTimeout(() => {
+      const result = AT.login(email, password);
+      btn.disabled = false;
+      btn.classList.remove('loading');
+
+      if (result.success) {
+        const params = new URLSearchParams(window.location.search);
+        const next = params.get('next') || 'dashboard.html';
+        window.location.href = next;
+      } else {
+        document.getElementById('serverErrorMsg').textContent = result.message || 'Invalid email or password.';
+        serverErr.classList.add('show');
+      }
+    }, 400);
+  }
+
+  // Enter key
+  document.addEventListener('keydown', e => { if (e.key === 'Enter') handleLogin(); });
+
+  // Redirect if already logged in (also honors ?next=)
+  AT.redirectIfAuthed(new URLSearchParams(window.location.search).get('next') || 'dashboard.html');
+</script>
+</body>
+</html>
